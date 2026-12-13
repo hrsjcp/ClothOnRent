@@ -1,0 +1,988 @@
+/* =========================================
+   COMMON WEBSITE VARIABLES
+========================================= */
+
+:root {
+    --primary-color: #243d30;
+    --primary-hover: #182b21;
+    --secondary-color: #c49a6c;
+    --text-color: #222222;
+    --muted-color: #777777;
+    --border-color: #e8e8e8;
+    --white-color: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    background-color: var(--white-color);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   ANNOUNCEMENT BAR
+========================================= */
+
+.announcement-bar {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    min-height: 35px;
+    height: auto;
+    padding: 8px 15px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.announcement-bar .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.announcement-bar i {
+    font-size: 13px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   MAIN HEADER
+========================================= */
+
+.main-header {
+    background-color: var(--white-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.website-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.website-logo:hover {
+    color: var(--primary-color);
+}
+
+.website-logo span {
+    color: var(--secondary-color);
+}
+
+.website-tagline {
+    color: var(--muted-color);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.navbar-search-input {
+    height: 45px;
+    border: 1px solid #dddddd;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    background-color: #f8f9fa;
+    font-size: 13px;
+    padding-left: 15px;
+}
+
+.navbar-search-input:focus {
+    box-shadow: none;
+    border-color: var(--primary-color);
+    background-color: #ffffff;
+}
+
+.navbar-search-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: 1px solid var(--primary-color);
+    padding: 0 18px;
+    border-radius: 0 6px 6px 0;
+}
+
+.navbar-search-btn:hover {
+    background-color: var(--primary-hover);
+    color: var(--white-color);
+}
+
+
+/* =========================================
+   HEADER ACTIONS
+========================================= */
+
+.header-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 28px;
+}
+
+.header-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.header-action:hover {
+    color: var(--primary-color);
+}
+
+.header-action i {
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+.action-label {
+    font-size: 11px;
+    font-weight: 500;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.account-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+
+.action-icon-wrapper {
+    position: relative;
+}
+
+.action-count {
+    position: absolute;
+    top: -7px;
+    right: -10px;
+    background-color: #dc3545;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 600;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================
+   ACCOUNT DROPDOWN
+========================================= */
+
+.account-dropdown {
+    min-width: 245px;
+    padding: 10px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.account-dropdown .dropdown-header {
+    font-size: 12px;
+    color: var(--muted-color);
+    white-space: normal;
+}
+
+.account-dropdown .dropdown-item {
+    font-size: 13px;
+    padding: 10px 18px;
+}
+
+.account-dropdown .dropdown-item i {
+    font-size: 15px;
+}
+
+
+/* =========================================
+   MAIN NAVIGATION
+========================================= */
+
+.main-navbar {
+    background-color: var(--white-color);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+    padding: 8px 0;
+}
+
+.main-navbar .navbar-nav {
+    gap: 8px;
+}
+
+.main-navbar .nav-link {
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 10px;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link.active {
+    color: var(--primary-color);
+}
+
+.main-navbar .nav-link.active {
+    font-weight: 600;
+}
+
+.main-navbar .dropdown-menu {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    min-width: 210px;
+    padding: 8px 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.main-navbar .dropdown-item {
+    font-size: 13px;
+    padding: 10px 18px;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #f0f5f2;
+    color: var(--primary-color);
+}
+
+.dropdown-item:active {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+
+/* =========================================
+   BECOME A SELLER BUTTON
+========================================= */
+
+.become-seller-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 16px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.become-seller-btn:hover {
+    background-color: var(--primary-hover);
+    color: var(--white-color);
+    border-color: var(--primary-hover);
+}
+
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+.navbar-toggler {
+    border: none;
+    padding: 5px;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.navbar-toggler i {
+    font-size: 25px;
+    vertical-align: middle;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1199px) {
+
+    .main-navbar .navbar-nav {
+        gap: 0;
+    }
+
+    .main-navbar .nav-link {
+        font-size: 12px;
+        padding: 10px 7px;
+    }
+
+    .header-actions {
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 991px) {
+
+    .website-logo {
+        font-size: 26px;
+    }
+
+    .header-actions {
+        gap: 20px;
+    }
+
+    .main-navbar .navbar-collapse {
+        padding-top: 10px;
+    }
+
+    .main-navbar .nav-link {
+        padding: 12px 5px;
+        border-bottom: 1px solid #f2f2f2;
+    }
+
+    .main-navbar .dropdown-menu {
+        box-shadow: none;
+        border: none;
+        background-color: #f8f9fa;
+    }
+
+    .main-navbar .dropdown-item {
+        padding-left: 25px;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .announcement-bar {
+        min-height: 32px;
+        font-size: 10px;
+        padding: 7px 10px;
+        line-height: 1.5;
+    }
+
+    .announcement-bar i {
+        font-size: 11px;
+    }
+
+    .website-logo {
+        font-size: 22px;
+    }
+
+    .website-tagline {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+    .header-action i {
+        font-size: 21px;
+    }
+
+    .action-label {
+        font-size: 9px;
+        max-width: 45px;
+    }
+
+    .navbar-search-input {
+        height: 40px;
+        font-size: 12px;
+    }
+
+    .become-seller-btn {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+    .account-dropdown {
+        min-width: 220px;
+    }
+
+}
+
+/* =========================================
+   FOOTER SERVICE FEATURES
+========================================= */
+
+.footer-features {
+    background-color: #f5f7f5;
+    border-top: 1px solid #e8e8e8;
+    padding: 35px 0;
+}
+
+.footer-feature-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.footer-feature-icon {
+    color: var(--primary-color);
+    font-size: 32px;
+    line-height: 1;
+}
+
+.footer-feature-content h6 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.footer-feature-content p {
+    font-size: 11px;
+    color: var(--muted-color);
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   MAIN FOOTER
+========================================= */
+
+.main-footer {
+    background-color: #182b21;
+    color: #bac6bf;
+    padding-top: 55px;
+}
+
+.footer-top {
+    padding-bottom: 35px;
+}
+
+
+/* =========================================
+   FOOTER LOGO
+========================================= */
+
+.footer-logo {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.footer-logo:hover {
+    color: #ffffff;
+}
+
+.footer-logo span {
+    color: var(--secondary-color);
+}
+
+.footer-tagline {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--secondary-color);
+    margin-top: 6px;
+    margin-bottom: 20px;
+}
+
+.footer-description {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #bac6bf;
+    max-width: 340px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   SOCIAL MEDIA
+========================================= */
+
+.footer-social-title {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #526458;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+
+.footer-social-links a:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: #182b21;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   FOOTER HEADINGS
+========================================= */
+
+.footer-heading {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 35px;
+    height: 2px;
+    background-color: var(--secondary-color);
+}
+
+
+/* =========================================
+   FOOTER LINKS
+========================================= */
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 13px;
+}
+
+.footer-links a {
+    color: #bac6bf;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--secondary-color);
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   SELLER BUTTON
+========================================= */
+
+.footer-seller-btn {
+    background-color: var(--secondary-color);
+    color: #182b21;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 8px;
+    transition: all 0.2s ease;
+}
+
+.footer-seller-btn:hover {
+    background-color: #d9b68e;
+    color: #182b21;
+}
+
+
+/* =========================================
+   CONTACT INFORMATION
+========================================= */
+
+.footer-contact {
+    margin-top: 25px;
+}
+
+.footer-contact h6 {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #bac6bf;
+}
+
+.footer-contact-item i {
+    color: var(--secondary-color);
+    font-size: 15px;
+}
+
+.footer-contact-item a {
+    color: #bac6bf;
+}
+
+.footer-contact-item a:hover {
+    color: var(--secondary-color);
+}
+
+
+/* =========================================
+   PAYMENT METHODS
+========================================= */
+
+.footer-payment-section {
+    border-top: 1px solid #405448;
+    border-bottom: 1px solid #405448;
+    padding: 20px 0;
+}
+
+.footer-payment-title {
+    color: #d3ddd6;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.footer-payment-title i {
+    color: var(--secondary-color);
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+.footer-payment-methods {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.payment-method {
+    background-color: #ffffff;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #333333;
+    white-space: nowrap;
+}
+
+.payment-method.visa {
+    color: #1a1f71;
+    font-style: italic;
+}
+
+.payment-method.mastercard {
+    color: #d54b25;
+}
+
+.payment-method.rupay {
+    color: #234c8a;
+}
+
+.payment-method.upi {
+    color: #248b45;
+    font-style: italic;
+}
+
+.payment-method.netbanking {
+    color: #333333;
+}
+
+
+/* =========================================
+   COPYRIGHT SECTION
+========================================= */
+
+.footer-bottom {
+    padding: 22px 0;
+}
+
+.footer-copyright {
+    font-size: 12px;
+    color: #bac6bf;
+    margin-bottom: 0;
+}
+
+.footer-policy-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-policy-links a {
+    font-size: 11px;
+    color: #bac6bf;
+    transition: color 0.2s ease;
+}
+
+.footer-policy-links a:hover {
+    color: var(--secondary-color);
+}
+
+.footer-policy-links span {
+    font-size: 11px;
+    color: #526458;
+}
+
+
+/* =========================================
+   BACK TO TOP BUTTON
+========================================= */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 19px;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--secondary-color);
+    color: #182b21;
+}
+
+
+/* =========================================
+   FOOTER RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+
+    .main-footer {
+        padding-top: 40px;
+    }
+
+    .footer-copyright {
+        text-align: center;
+    }
+
+    .footer-policy-links {
+        justify-content: center;
+    }
+
+    .footer-feature-item {
+        justify-content: flex-start;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .footer-features {
+        padding: 25px 0;
+    }
+
+    .footer-feature-item {
+        gap: 10px;
+    }
+
+    .footer-feature-icon {
+        font-size: 26px;
+    }
+
+    .footer-feature-content h6 {
+        font-size: 12px;
+    }
+
+    .footer-feature-content p {
+        font-size: 10px;
+    }
+
+    .footer-payment-title {
+        text-align: center;
+    }
+
+    .footer-payment-methods {
+        justify-content: center;
+    }
+
+    .footer-heading {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .footer-links a {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .footer-logo {
+        font-size: 28px;
+    }
+
+    .footer-description {
+        font-size: 12px;
+    }
+
+    .footer-feature-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-feature-icon {
+        font-size: 30px;
+    }
+
+    .footer-policy-links {
+        gap: 8px;
+    }
+
+    .footer-policy-links a {
+        font-size: 10px;
+    }
+
+    .back-to-top {
+        right: 15px;
+        bottom: 15px;
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+}
+
+/* =========================================
+   TOP ANNOUNCEMENT BANNER
+========================================= */
+
+.cor-top-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 36px;
+    height: auto;
+
+    margin: 0;
+    padding: 8px 15px;
+
+    background-color: #243d30;
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.cor-top-banner-text {
+    display: block;
+    position: static;
+    margin: 0;
+    padding: 0;
+    line-height: 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.cor-top-banner-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.cor-top-banner-icon i {
+    line-height: 1;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 575px) {
+
+    .cor-top-banner {
+        min-height: 34px;
+        font-size: 10px;
+        padding: 7px 10px;
+        gap: 5px;
+    }
+
+    .cor-top-banner-text {
+        line-height: 16px;
+    }
+
+}

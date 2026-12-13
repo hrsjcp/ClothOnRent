@@ -1,0 +1,11 @@
+Options -Indexes
+
+DirectoryIndex index.php
+
+RewriteEngine On
+
+RewriteRule ^(config|includes)(/|$) - [F,L,NC]
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
