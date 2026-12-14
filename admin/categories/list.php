@@ -1,0 +1,1 @@
+<?php require __DIR__.'/../includes/auth.php';[$rows,$page,$more]=paged('SELECT id,name,status FROM categories ORDER BY id DESC');adminStart('Categories');echo '<div class="panel"><a class="btn btn-success mb-3" href="add.php">Add new</a>';tableRows($rows,['name'=>'Name','status'=>'Status'],'edit.php');pager($page,$more);echo '</div>';adminEnd();
