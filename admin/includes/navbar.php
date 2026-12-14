@@ -1,0 +1,1 @@
+<header><button id="menu" class="btn btn-outline-light" type="button" aria-label="Toggle menu">☰</button><strong>ClothOnRent · Admin</strong><form method="post" action="<?=ae(au('logout.php'))?>"><?php token();?><button class="btn btn-outline-light btn-sm">Logout</button></form></header>

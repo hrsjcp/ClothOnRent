@@ -1,0 +1,1 @@
+document.getElementById('menu')?.addEventListener('click',()=>document.body.classList.toggle('menu-hidden'));

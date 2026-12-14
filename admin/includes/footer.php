@@ -1,0 +1,1 @@
+<script src="<?=ae(BASE_URL.'assets/js/admin.js')?>"></script></body></html>
