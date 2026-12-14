@@ -986,3 +986,723 @@ a {
     }
 
 }
+
+/* =========================================
+   SELLER REGISTRATION PAGE
+========================================= */
+
+.seller-register-page {
+    background-color: #f5f7f5;
+    min-height: 75vh;
+}
+
+.seller-register-card {
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e5e9e6;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   SELLER INFORMATION PANEL
+========================================= */
+
+.seller-info-panel {
+    height: 100%;
+    background: linear-gradient(145deg,
+            #243d30,
+            #14271c);
+    color: #ffffff;
+    padding: 50px 35px;
+    display: flex;
+    flex-direction: column;
+}
+
+.seller-info-label {
+    color: #c49a6c;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.seller-info-panel h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.seller-info-description {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #c7d5cc;
+    margin-bottom: 35px;
+}
+
+
+/* =========================================
+   SELLER BENEFITS
+========================================= */
+
+.seller-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.seller-benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.seller-benefit-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #d8b58d;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seller-benefit-item h5 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.seller-benefit-item p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #baccc0;
+    margin: 0;
+}
+
+.seller-info-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 25px;
+    margin-top: auto;
+    font-size: 12px;
+    color: #d8b58d;
+    letter-spacing: 0.3px;
+}
+
+.seller-info-bottom i {
+    margin-right: 5px;
+}
+
+
+/* =========================================
+   REGISTRATION FORM PANEL
+========================================= */
+
+.seller-form-panel {
+    padding: 40px;
+    height: 100%;
+}
+
+.seller-form-heading {
+    margin-bottom: 28px;
+}
+
+.seller-form-heading h2 {
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.seller-form-heading p {
+    font-size: 13px;
+    color: #777777;
+    margin-bottom: 0;
+}
+
+.seller-form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #333333;
+    margin-bottom: 7px;
+}
+
+.seller-form-label span {
+    color: #dc3545;
+}
+
+.seller-form-panel .form-control,
+.seller-form-panel .form-select {
+    min-height: 44px;
+    font-size: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+}
+
+.seller-form-panel .form-control:focus,
+.seller-form-panel .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(36, 61, 48, 0.08);
+}
+
+.seller-form-panel .input-group-text {
+    background-color: #f5f7f5;
+    color: var(--primary-color);
+    font-size: 14px;
+    border-color: #dddddd;
+}
+
+.seller-form-panel .input-group .form-control {
+    border-radius: 0 6px 6px 0;
+}
+
+.seller-form-panel .input-group>.form-control:first-child {
+    border-radius: 6px 0 0 6px;
+}
+
+.seller-form-panel .alert {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   PASSWORD FIELD
+========================================= */
+
+.password-toggle {
+    background-color: #f5f7f5;
+    color: #555555;
+    border: 1px solid #dddddd;
+    border-left: none;
+    font-size: 15px;
+    padding: 0 13px;
+}
+
+.password-toggle:hover {
+    background-color: #e9eee9;
+    color: var(--primary-color);
+    border-color: #dddddd;
+}
+
+.seller-password-hint {
+    display: block;
+    font-size: 10px;
+    color: #888888;
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   TERMS AND CONDITIONS
+========================================= */
+
+.seller-terms {
+    margin-top: 5px;
+}
+
+.seller-terms .form-check-input {
+    cursor: pointer;
+}
+
+.seller-terms .form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.seller-terms .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(36, 61, 48, 0.1);
+}
+
+.seller-terms .form-check-label {
+    font-size: 12px;
+    color: #666666;
+    line-height: 1.7;
+}
+
+.seller-terms a {
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   REGISTRATION BUTTON
+========================================= */
+
+.seller-register-btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    padding: 13px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.seller-register-btn:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #ffffff;
+}
+
+.seller-login-link {
+    text-align: center;
+    font-size: 12px;
+    color: #777777;
+    border-top: 1px solid #eeeeee;
+    margin-top: 25px;
+    padding-top: 22px;
+}
+
+.seller-login-link a {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-left: 3px;
+}
+
+
+/* =========================================
+   REGISTRATION SUCCESS
+========================================= */
+
+.seller-success-panel {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.seller-success-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background-color: #e4f3e9;
+    color: var(--primary-color);
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.seller-success-panel h2 {
+    color: var(--primary-color);
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.seller-success-panel p {
+    font-size: 14px;
+    color: #777777;
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 25px;
+}
+
+.seller-back-home {
+    color: var(--primary-color);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+
+    .seller-info-panel {
+        padding: 35px 30px;
+    }
+
+    .seller-info-panel h1 {
+        font-size: 32px;
+    }
+
+    .seller-benefits {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .seller-info-bottom {
+        margin-top: 25px;
+    }
+
+    .seller-form-panel {
+        padding: 30px;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .seller-register-page>.container {
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+
+    .seller-register-card {
+        border-radius: 10px;
+    }
+
+    .seller-info-panel {
+        padding: 25px 20px;
+    }
+
+    .seller-info-panel h1 {
+        font-size: 28px;
+    }
+
+    .seller-info-description {
+        font-size: 12px;
+        margin-bottom: 25px;
+    }
+
+    .seller-benefits {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .seller-benefit-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .seller-form-panel {
+        padding: 25px 20px;
+    }
+
+    .seller-form-heading h2 {
+        font-size: 22px;
+    }
+
+    .seller-form-panel .form-control,
+    .seller-form-panel .form-select {
+        font-size: 13px;
+    }
+
+}
+
+/* =========================================
+   SELLER LOGIN PAGE
+========================================= */
+
+.seller-login-page {
+    background-color: #f5f7f5;
+    min-height: 75vh;
+}
+
+.seller-login-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e5e9e6;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+.seller-login-card .seller-info-panel {
+    padding: 45px 35px;
+}
+
+.seller-login-card .seller-info-bottom {
+    margin-top: auto;
+}
+
+.seller-login-panel {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* =========================================
+   LOGIN HEADING
+========================================= */
+
+.seller-login-heading {
+    margin-bottom: 30px;
+}
+
+.seller-login-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    background-color: #edf2ee;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.seller-login-heading h2 {
+    color: var(--primary-color);
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.seller-login-heading p {
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   LOGIN INPUT FIELDS
+========================================= */
+
+.seller-login-panel .form-control {
+    min-height: 48px;
+    font-size: 13px;
+}
+
+.seller-login-panel .input-group-text {
+    padding: 0 15px;
+}
+
+.seller-login-panel .input-group>.form-control:not(:last-child) {
+    border-radius: 0;
+}
+
+.seller-login-panel .seller-form-label {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   LOGIN OPTIONS
+========================================= */
+
+.seller-login-options {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 5px;
+    margin-bottom: 25px;
+}
+
+.seller-forgot-password {
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.seller-forgot-password:hover {
+    color: #a77b4e;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.seller-login-panel .seller-register-btn {
+    min-height: 48px;
+    font-size: 13px;
+}
+
+.seller-login-panel .seller-register-btn:hover {
+    background-color: #182b21;
+    border-color: #182b21;
+    color: #ffffff;
+}
+
+.seller-login-panel .seller-register-btn:disabled {
+    background-color: #829187;
+    border-color: #829187;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   LOGIN DIVIDER
+========================================= */
+
+.seller-login-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0 20px;
+}
+
+.seller-login-divider::before,
+.seller-login-divider::after {
+    content: '';
+    height: 1px;
+    background-color: #e5e5e5;
+    flex: 1;
+}
+
+.seller-login-divider span {
+    color: #888888;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   CREATE ACCOUNT BUTTON
+========================================= */
+
+.seller-create-account-btn {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background-color: transparent;
+    border-radius: 6px;
+    padding: 13px 15px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.seller-create-account-btn:hover {
+    background-color: #edf2ee;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+
+/* =========================================
+   BACK TO HOMEPAGE
+========================================= */
+
+.seller-login-home {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.seller-login-home a {
+    color: #777777;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.seller-login-home a:hover {
+    color: var(--primary-color);
+}
+
+
+/* =========================================
+   SECURE LOGIN MESSAGE
+========================================= */
+
+.seller-secure-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 20px;
+    margin-top: 25px;
+    color: #888888;
+    font-size: 10px;
+    text-align: center;
+}
+
+.seller-secure-login i {
+    color: var(--primary-color);
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+
+    .seller-login-card {
+        max-width: 700px;
+    }
+
+    .seller-login-card .seller-info-panel {
+        padding: 35px 30px;
+    }
+
+    .seller-login-card .seller-info-bottom {
+        margin-top: 30px;
+    }
+
+    .seller-login-panel {
+        padding: 35px;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .seller-login-page>.container {
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+
+    .seller-login-card {
+        border-radius: 10px;
+    }
+
+    .seller-login-card .seller-info-panel {
+        padding: 25px 20px;
+    }
+
+    .seller-login-panel {
+        padding: 25px 20px;
+    }
+
+    .seller-login-heading h2 {
+        font-size: 25px;
+    }
+
+    .seller-login-heading p {
+        font-size: 12px;
+    }
+
+    .seller-login-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+    }
+
+    .seller-login-panel .form-control {
+        font-size: 13px;
+    }
+
+    .seller-login-divider {
+        gap: 10px;
+    }
+
+}
