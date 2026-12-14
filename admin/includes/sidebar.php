@@ -1,0 +1,1 @@
+<aside id="sidebar"><?php foreach(['dashboard.php'=>'Dashboard','sellers/list.php'=>'Sellers','customers/list.php'=>'Customers','products/list.php'=>'Products','categories/list.php'=>'Categories','subcategories/list.php'=>'Subcategories'] as $url=>$label):?><a href="<?=ae(au($url))?>"><?=ae($label)?></a><?php endforeach;?></aside>
