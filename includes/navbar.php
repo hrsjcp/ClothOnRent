@@ -1,19 +1,18 @@
 <?php
 
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../customer/includes/common.php';
 
-// Check customer login status
-$isLoggedIn = isset($_SESSION['user_id'])
-    && in_array('CUSTOMER', $_SESSION['roles'] ?? [], true);
-
-$userName = $_SESSION['user_name'] ?? 'Customer';
+// Validate the customer session, account status and role.
+$publicCustomer = customerCurrentUser();
+$isLoggedIn = $publicCustomer !== null;
+$userName = $publicCustomer['name'] ?? 'Customer';
 
 // Temporary session-based item counts
 $cartCount = (int) ($_SESSION['cart_count'] ?? 0);
 $wishlistCount = (int) ($_SESSION['wishlist_count'] ?? 0);
 
 // Get current page
-$currentPage = basename($_SERVER['PHP_SELF']);
+$currentPage = basename($_SERVER['PHP_SELF'] ?? '');
 
 // Preserve search keyword
 $searchKeyword = $_GET['search'] ?? '';
@@ -112,200 +111,6 @@ if (!is_string($searchKeyword)) {
                 <div class="header-actions">
 
 
-                    <!-- Customer Account -->
-
-                    <div class="dropdown">
-
-                        <button
-                            class="header-action account-button"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            aria-label="Customer account">
-
-                            <i class="bi bi-person"></i>
-
-                            <span class="action-label">
-
-                                <?php if ($isLoggedIn): ?>
-
-                                    <?= htmlspecialchars(
-                                        $userName,
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    ) ?>
-
-                                <?php else: ?>
-
-                                    Account
-
-                                <?php endif; ?>
-
-                            </span>
-
-                        </button>
-
-
-                        <ul class="dropdown-menu dropdown-menu-end account-dropdown">
-
-                            <?php if ($isLoggedIn): ?>
-
-                                <li class="dropdown-header">
-
-                                    Welcome,
-
-                                    <strong>
-
-                                        <?= htmlspecialchars(
-                                            $userName,
-                                            ENT_QUOTES,
-                                            'UTF-8'
-                                        ) ?>
-
-                                    </strong>
-
-                                </li>
-
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-
-                                <li>
-
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>customer/profile.php">
-
-                                        <i class="bi bi-person me-2"></i>
-
-                                        My Profile
-
-                                    </a>
-
-                                </li>
-
-                                <li>
-
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>customer/my-orders.php">
-
-                                        <i class="bi bi-box-seam me-2"></i>
-
-                                        My Orders
-
-                                    </a>
-
-                                </li>
-
-                                <li>
-
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>customer/my-rentals.php">
-
-                                        <i class="bi bi-calendar-check me-2"></i>
-
-                                        My Rentals
-
-                                    </a>
-
-                                </li>
-
-                                <li>
-
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>customer/addresses.php">
-
-                                        <i class="bi bi-geo-alt me-2"></i>
-
-                                        My Addresses
-
-                                    </a>
-
-                                </li>
-
-                                <li>
-
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>customer/notifications.php">
-
-                                        <i class="bi bi-bell me-2"></i>
-
-                                        Notifications
-
-                                    </a>
-
-                                </li>
-
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-
-                                <li>
-
-                                    <form action="<?= BASE_URL ?>logout.php"
-                                        method="POST">
-
-                                        <input type="hidden"
-                                            name="csrf_token"
-                                            value="<?= htmlspecialchars(
-                                                        $_SESSION['csrf_token'] ?? '',
-                                                        ENT_QUOTES,
-                                                        'UTF-8'
-                                                    ) ?>">
-
-                                        <button type="submit"
-                                            class="dropdown-item text-danger">
-
-                                            <i class="bi bi-box-arrow-right me-2"></i>
-
-                                            Logout
-
-                                        </button>
-
-                                    </form>
-
-                                </li>
-
-                            <?php else: ?>
-
-                                <li class="dropdown-header">
-
-                                    Welcome to Cloth On Rent
-
-                                </li>
-
-                                <li>
-
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>login.php">
-
-                                        <i class="bi bi-box-arrow-in-right me-2"></i>
-
-                                        Login
-
-                                    </a>
-
-                                </li>
-
-                                <li>
-
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>register.php">
-
-                                        <i class="bi bi-person-plus me-2"></i>
-
-                                        Create Account
-
-                                    </a>
-
-                                </li>
-
-                            <?php endif; ?>
-
-                        </ul>
-
-                    </div>
-
-
                     <!-- Wishlist -->
 
                     <a href="<?= BASE_URL ?>wishlist.php"
@@ -370,6 +175,139 @@ if (!is_string($searchKeyword)) {
                         </span>
 
                     </a>
+
+                    <!-- Customer Account -->
+
+                    <div class="dropdown">
+
+                        <button
+                            class="header-action account-button"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                            aria-label="Customer account">
+
+                            <i class="bi bi-person"></i>
+
+                            <span class="action-label">
+
+                                <?php if ($isLoggedIn): ?>
+
+                                    <?= htmlspecialchars(
+                                        $userName,
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+
+                                <?php else: ?>
+
+                                    Account
+
+                                <?php endif; ?>
+
+                            </span>
+
+                        </button>
+
+
+                        <ul class="dropdown-menu dropdown-menu-end account-dropdown">
+
+                            <?php if ($isLoggedIn): ?>
+
+                                <li class="dropdown-header">
+                                    Welcome, <strong><?= customerEscape($userName) ?></strong>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="<?= customerEscape(customerUrl('dashboard.php')) ?>">
+                                        <i class="bi bi-grid me-2"></i> My Dashboard
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="<?= customerEscape(customerUrl('profile.php')) ?>">
+                                        <i class="bi bi-person me-2"></i> My Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="<?= customerEscape(customerUrl('addresses/list.php')) ?>">
+                                        <i class="bi bi-geo-alt me-2"></i> My Addresses
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="<?= customerEscape(customerUrl('change-password.php')) ?>">
+                                        <i class="bi bi-shield-lock me-2"></i> Change Password
+                                    </a>
+                                </li>
+                                <?php foreach (
+                                    [
+                                        'my-orders.php' => ['bi-box-seam', 'My Orders'],
+                                        'my-rentals.php' => ['bi-calendar-check', 'My Rentals'],
+                                        'notifications.php' => ['bi-bell', 'Notifications']
+                                    ] as $accountPath => $accountItem
+                                ): ?>
+                                    <?php if (is_file(ROOT_PATH . '/customer/' . $accountPath)): ?>
+                                        <li>
+                                            <a class="dropdown-item" href="<?= customerEscape(customerUrl($accountPath)) ?>">
+                                                <i class="bi <?= customerEscape($accountItem[0]) ?> me-2"></i>
+                                                <?= customerEscape($accountItem[1]) ?>
+                                            </a>
+                                        </li>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <form action="<?= customerEscape(customerUrl('logout.php')) ?>" method="POST" class="m-0">
+                                        <?= customerCsrfField() ?>
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="bi bi-box-arrow-right me-2"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
+
+                            <?php else: ?>
+
+                                <li class="dropdown-header">
+
+                                    Welcome to Cloth On Rent
+
+                                </li>
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                        href="<?= BASE_URL ?>customer/login.php">
+
+                                        <i class="bi bi-box-arrow-in-right me-2"></i>
+
+                                        Login
+
+                                    </a>
+
+                                </li>
+
+                                <li>
+
+                                    <a class="dropdown-item"
+                                        href="<?= BASE_URL ?>customer/register.php">
+
+                                        <i class="bi bi-person-plus me-2"></i>
+
+                                        Create Account
+
+                                    </a>
+
+                                </li>
+
+                            <?php endif; ?>
+
+                        </ul>
+
+                    </div>
 
                 </div>
 
