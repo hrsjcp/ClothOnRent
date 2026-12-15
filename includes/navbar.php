@@ -1,350 +1,722 @@
 <?php
 
-require_once __DIR__ . '/../customer/includes/common.php';
+/* ==========================================================
+   CLOTHONRENT - PUBLIC NAVBAR
+   File: includes/navbar.php
+========================================================== */
 
-// Validate the customer session, account status and role.
+require_once __DIR__ . '/../config/config.php';
+require_once ROOT_PATH . '/includes/session.php';
+require_once ROOT_PATH . '/includes/product-common.php';
+require_once ROOT_PATH . '/customer/includes/common.php';
+
+
+/* ==========================================================
+   1. CUSTOMER SESSION
+========================================================== */
+
 $publicCustomer = customerCurrentUser();
+
 $isLoggedIn = $publicCustomer !== null;
+
 $userName = $publicCustomer['name'] ?? 'Customer';
 
-// Temporary session-based item counts
-$cartCount = (int) ($_SESSION['cart_count'] ?? 0);
-$wishlistCount = (int) ($_SESSION['wishlist_count'] ?? 0);
+$firstName = explode(' ', trim($userName))[0];
 
-// Get current page
-$currentPage = basename($_SERVER['PHP_SELF'] ?? '');
+$activeMenu = $activeMenu ?? '';
 
-// Preserve search keyword
-$searchKeyword = $_GET['search'] ?? '';
 
-if (!is_string($searchKeyword)) {
-    $searchKeyword = '';
+/* ==========================================================
+   2. CART AND WISHLIST COUNTERS
+========================================================== */
+
+$navbarCartCount = $isLoggedIn
+    ? max(0, (int) ($_SESSION['cart_count'] ?? 0))
+    : 0;
+
+$navbarWishlistCount = $isLoggedIn
+    ? max(0, (int) ($_SESSION['wishlist_count'] ?? 0))
+    : 0;
+
+
+/* ==========================================================
+   3. CURRENT SEARCH AND FILTERS
+========================================================== */
+
+$navbarSearch = isset($_GET['search'])
+    && is_string($_GET['search'])
+    ? trim($_GET['search'])
+    : '';
+
+$navbarListingType = isset($_GET['listing_type'])
+    && is_string($_GET['listing_type'])
+    ? $_GET['listing_type']
+    : '';
+
+$navbarCategoryId = isset($_GET['category_id'])
+    && is_scalar($_GET['category_id'])
+    ? max(0, (int) $_GET['category_id'])
+    : 0;
+
+$navbarSubcategoryId = isset($_GET['subcategory_id'])
+    && is_scalar($_GET['subcategory_id'])
+    ? max(0, (int) $_GET['subcategory_id'])
+    : 0;
+
+$navbarCurrentPage = basename(
+    $_SERVER['SCRIPT_NAME'] ?? ''
+);
+
+$navbarIsCatalogue = $navbarCurrentPage === 'products.php';
+
+$navbarIsHome = $navbarCurrentPage === 'index.php';
+
+
+/* ==========================================================
+   4. FETCH DYNAMIC CATEGORIES
+========================================================== */
+
+$navbarCategories = [];
+
+$navbarSubcategories = [];
+
+$navbarCategoryGroups = [];
+
+try {
+
+    $navbarCategories = productGetCategories();
+
+    $navbarSubcategories = productGetSubcategories();
+
+    foreach ($navbarSubcategories as $subcategory) {
+
+        $parentId = (int) $subcategory['category_id'];
+
+        $navbarCategoryGroups[$parentId][] = $subcategory;
+    }
+} catch (Throwable $exception) {
+
+    error_log(
+        'ClothOnRent Navbar Error: '
+            . $exception->getMessage()
+    );
 }
+
+
+/* ==========================================================
+   5. CATEGORY ICON CONFIGURATION
+========================================================== */
+
+$navbarCategoryIcons = [
+
+    'men' => 'bi-person-standing',
+
+    'women' => 'bi-person-standing-dress',
+
+    'kids' => 'bi-emoji-smile',
+
+    'accessories' => 'bi-handbag',
+
+    'unisex' => 'bi-people'
+
+];
+
+
+/* ==========================================================
+   6. FEATURE AVAILABILITY
+========================================================== */
+
+/*
+ * Enable these features only after their complete
+ * functionality has been developed.
+ */
+
+$navbarCartEnabled = false;
+
+$navbarWishlistEnabled = false;
+
+
+/* ==========================================================
+   7. LOGO CONFIGURATION
+========================================================== */
+
+$navbarLogoPath = 'assets/images/logo.png';
+
+$navbarHasLogo = is_file(
+    ROOT_PATH . '/' . $navbarLogoPath
+);
 
 ?>
 
-<!-- Announcement Bar -->
 
-<div class="cor-top-banner">
-
-    <span class="cor-top-banner-icon">
-        <i class="bi bi-stars"></i>
-    </span>
-
-    <span class="cor-top-banner-text">
-        Premium Fashion. Affordable Prices. Buy, Sell &amp; Rent.
-    </span>
-
-</div>
+<header class="cor-public-header">
 
 
-<!-- Main Header -->
+    <!-- ==================================================
+         8. TOP PROMOTIONAL BANNER
+    =================================================== -->
 
-<header class="main-header">
+    <div class="cor-top-banner">
 
-    <div class="container">
+        <div class="container-fluid">
 
-        <div class="row align-items-center py-3 g-3">
+            <div class="cor-top-banner-content">
 
-            <!-- Website Logo -->
+                <i class="bi bi-stars" aria-hidden="true"></i>
 
-            <div class="col-6 col-lg-3">
+                <span>
 
-                <a href="<?= BASE_URL ?>"
-                    class="website-logo">
+                    Rent Smart. Dress Better. Spend Less.
 
-                    ClothOnRent<span>.</span>
+                </span>
+
+                <a href="<?= productEscape(
+                                productCatalogueUrl([
+                                    'listing_type' => 'rent'
+                                ])
+                            ) ?>">
+
+                    Explore Rentals
+
+                    <i class="bi bi-arrow-right"></i>
 
                 </a>
 
-                <div class="website-tagline">
+            </div>
 
-                    Fashion for everyone
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         9. MAIN HEADER
+    =================================================== -->
+
+    <div class="main-header">
+
+        <div class="container-fluid cor-header-container">
+
+            <div class="cor-header-layout">
+
+
+                <!-- WEBSITE LOGO -->
+
+                <div class="cor-brand-wrapper">
+
+                    <a
+                        href="<?= productEscape(BASE_URL) ?>"
+                        class="website-logo"
+                        aria-label="ClothOnRent homepage">
+
+                        <?php if ($navbarHasLogo): ?>
+
+                            <img
+                                src="<?= productEscape(
+                                            productUrl($navbarLogoPath)
+                                        ) ?>"
+                                alt="ClothOnRent"
+                                class="cor-logo-image">
+
+                        <?php else: ?>
+
+                            <div class="cor-logo-icon">
+
+                                <i class="bi bi-bag-heart"></i>
+
+                            </div>
+
+                            <div class="cor-logo-text">
+
+                                <span class="cor-logo-name">
+
+                                    Cloth<span>OnRent</span>
+
+                                </span>
+
+                                <small class="website-tagline">
+
+                                    RENT. WEAR. REPEAT.
+
+                                </small>
+
+                            </div>
+
+                        <?php endif; ?>
+
+                    </a>
 
                 </div>
 
-            </div>
 
+                <!-- DESKTOP PRODUCT SEARCH -->
 
-            <!-- Desktop Search Bar -->
+                <div class="cor-desktop-search">
 
-            <div class="col-lg-5 d-none d-lg-block">
-
-                <form action="<?= BASE_URL ?>products.php"
-                    method="GET"
-                    class="navbar-search-form">
-
-                    <div class="input-group">
+                    <form
+                        action="<?= productEscape(
+                                    productCatalogueUrl()
+                                ) ?>"
+                        method="GET"
+                        class="navbar-search-form"
+                        role="search"
+                        aria-label="Search clothing products">
 
                         <input
                             type="search"
                             name="search"
-                            class="form-control navbar-search-input"
-                            placeholder="Search for clothes, brands and more..."
-                            aria-label="Search products"
-                            value="<?= htmlspecialchars(
-                                        $searchKeyword,
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    ) ?>">
+                            class="navbar-search-input"
+                            placeholder="Search sherwani, lehenga, saree..."
+                            value="<?= productEscape($navbarSearch) ?>"
+                            maxlength="150"
+                            aria-label="Search products">
 
                         <button
                             type="submit"
-                            class="btn navbar-search-btn"
-                            aria-label="Search">
+                            class="navbar-search-btn"
+                            aria-label="Submit product search">
 
                             <i class="bi bi-search"></i>
 
                         </button>
 
-                    </div>
+                    </form>
 
-                </form>
-
-            </div>
+                </div>
 
 
-            <!-- Account, Wishlist and Cart -->
-
-            <div class="col-6 col-lg-4">
+                <!-- HEADER ACTIONS -->
 
                 <div class="header-actions">
 
 
-                    <!-- Wishlist -->
+                    <!-- CUSTOMER ACCOUNT -->
 
-                    <a href="<?= BASE_URL ?>wishlist.php"
-                        class="header-action"
-                        aria-label="Wishlist">
-
-                        <div class="action-icon-wrapper">
-
-                            <i class="bi bi-heart"></i>
-
-                            <?php if ($wishlistCount > 0): ?>
-
-                                <span class="action-count">
-
-                                    <?= $wishlistCount > 99
-                                        ? '99+'
-                                        : $wishlistCount ?>
-
-                                </span>
-
-                            <?php endif; ?>
-
-                        </div>
-
-                        <span class="action-label">
-
-                            Wishlist
-
-                        </span>
-
-                    </a>
-
-
-                    <!-- Shopping Cart -->
-
-                    <a href="<?= BASE_URL ?>cart.php"
-                        class="header-action"
-                        aria-label="Shopping cart">
-
-                        <div class="action-icon-wrapper">
-
-                            <i class="bi bi-bag"></i>
-
-                            <?php if ($cartCount > 0): ?>
-
-                                <span class="action-count">
-
-                                    <?= $cartCount > 99
-                                        ? '99+'
-                                        : $cartCount ?>
-
-                                </span>
-
-                            <?php endif; ?>
-
-                        </div>
-
-                        <span class="action-label">
-
-                            Cart
-
-                        </span>
-
-                    </a>
-
-                    <!-- Customer Account -->
-
-                    <div class="dropdown">
+                    <div class="dropdown cor-account-wrapper">
 
                         <button
-                            class="header-action account-button"
                             type="button"
+                            class="header-action account-button"
+                            id="publicAccountDropdown"
                             data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            aria-label="Customer account">
+                            aria-expanded="false">
 
-                            <i class="bi bi-person"></i>
+                            <span class="action-icon-wrapper">
+
+                                <i class="bi bi-person-circle"></i>
+
+                            </span>
 
                             <span class="action-label">
 
-                                <?php if ($isLoggedIn): ?>
-
-                                    <?= htmlspecialchars(
-                                        $userName,
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    ) ?>
-
-                                <?php else: ?>
-
-                                    Account
-
-                                <?php endif; ?>
+                                <?= $isLoggedIn
+                                    ? productEscape($firstName)
+                                    : 'Account' ?>
 
                             </span>
 
                         </button>
 
 
-                        <ul class="dropdown-menu dropdown-menu-end account-dropdown">
+                        <div
+                            class="dropdown-menu dropdown-menu-end
+                                   account-dropdown cor-account-dropdown"
+                            aria-labelledby="publicAccountDropdown">
 
                             <?php if ($isLoggedIn): ?>
 
-                                <li class="dropdown-header">
-                                    Welcome, <strong><?= customerEscape($userName) ?></strong>
-                                </li>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
 
-                                <li>
-                                    <a class="dropdown-item" href="<?= customerEscape(customerUrl('dashboard.php')) ?>">
-                                        <i class="bi bi-grid me-2"></i> My Dashboard
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="<?= customerEscape(customerUrl('profile.php')) ?>">
-                                        <i class="bi bi-person me-2"></i> My Profile
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="<?= customerEscape(customerUrl('addresses/list.php')) ?>">
-                                        <i class="bi bi-geo-alt me-2"></i> My Addresses
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="<?= customerEscape(customerUrl('change-password.php')) ?>">
-                                        <i class="bi bi-shield-lock me-2"></i> Change Password
-                                    </a>
-                                </li>
-                                <?php foreach (
-                                    [
-                                        'my-orders.php' => ['bi-box-seam', 'My Orders'],
-                                        'my-rentals.php' => ['bi-calendar-check', 'My Rentals'],
-                                        'notifications.php' => ['bi-bell', 'Notifications']
-                                    ] as $accountPath => $accountItem
-                                ): ?>
-                                    <?php if (is_file(ROOT_PATH . '/customer/' . $accountPath)): ?>
-                                        <li>
-                                            <a class="dropdown-item" href="<?= customerEscape(customerUrl($accountPath)) ?>">
-                                                <i class="bi <?= customerEscape($accountItem[0]) ?> me-2"></i>
-                                                <?= customerEscape($accountItem[1]) ?>
-                                            </a>
-                                        </li>
-                                    <?php endif; ?>
-                                <?php endforeach; ?>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                                <li>
-                                    <form action="<?= customerEscape(customerUrl('logout.php')) ?>" method="POST" class="m-0">
-                                        <?= customerCsrfField() ?>
-                                        <button type="submit" class="dropdown-item text-danger">
-                                            <i class="bi bi-box-arrow-right me-2"></i> Logout
-                                        </button>
-                                    </form>
-                                </li>
+                                <!-- LOGGED-IN CUSTOMER -->
+
+                                <div class="cor-account-heading">
+
+                                    <div class="cor-account-avatar">
+
+                                        <?= productEscape(
+                                            customerInitials($userName)
+                                        ) ?>
+
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+
+                                            <?= productEscape($userName) ?>
+
+                                        </strong>
+
+                                        <small>Customer Account</small>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="dropdown-divider"></div>
+
+
+                                <a
+                                    class="dropdown-item"
+                                    href="<?= productEscape(
+                                                customerUrl('dashboard.php')
+                                            ) ?>">
+
+                                    <i class="bi bi-speedometer2"></i>
+
+                                    My Dashboard
+
+                                </a>
+
+
+                                <a
+                                    class="dropdown-item"
+                                    href="<?= productEscape(
+                                                customerUrl('profile.php')
+                                            ) ?>">
+
+                                    <i class="bi bi-person"></i>
+
+                                    My Profile
+
+                                </a>
+
+
+                                <a
+                                    class="dropdown-item"
+                                    href="<?= productEscape(
+                                                customerUrl('addresses/list.php')
+                                            ) ?>">
+
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    My Addresses
+
+                                </a>
+
+
+                                <a
+                                    class="dropdown-item"
+                                    href="<?= productEscape(
+                                                customerUrl('change-password.php')
+                                            ) ?>">
+
+                                    <i class="bi bi-shield-lock"></i>
+
+                                    Change Password
+
+                                </a>
+
+
+                                <div class="dropdown-divider"></div>
+
+
+                                <span
+                                    class="dropdown-item disabled"
+                                    aria-disabled="true">
+
+                                    <i class="bi bi-box-seam"></i>
+
+                                    My Orders
+
+                                    <small class="cor-coming-soon">
+
+                                        Soon
+
+                                    </small>
+
+                                </span>
+
+
+                                <span
+                                    class="dropdown-item disabled"
+                                    aria-disabled="true">
+
+                                    <i class="bi bi-calendar-check"></i>
+
+                                    My Rentals
+
+                                    <small class="cor-coming-soon">
+
+                                        Soon
+
+                                    </small>
+
+                                </span>
+
+
+                                <div class="dropdown-divider"></div>
+
+
+                                <!-- CUSTOMER LOGOUT -->
+
+                                <form
+                                    method="POST"
+                                    action="<?= productEscape(
+                                                customerUrl('logout.php')
+                                            ) ?>"
+                                    class="cor-logout-form">
+
+                                    <?php customerCsrfField(); ?>
+
+                                    <button
+                                        type="submit"
+                                        class="dropdown-item cor-logout-btn">
+
+                                        <i class="bi bi-box-arrow-right"></i>
+
+                                        Logout
+
+                                    </button>
+
+                                </form>
+
 
                             <?php else: ?>
 
-                                <li class="dropdown-header">
 
-                                    Welcome to Cloth On Rent
+                                <!-- GUEST CUSTOMER -->
 
-                                </li>
+                                <div class="cor-guest-account">
 
-                                <li>
+                                    <h6>Welcome to ClothOnRent</h6>
 
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>customer/login.php">
+                                    <p>
 
-                                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                                        Login to access your account
+
+                                        and enjoy a personalized
+
+                                        shopping experience.
+
+                                    </p>
+
+
+                                    <a
+                                        href="<?= productEscape(
+                                                    customerUrl('login.php')
+                                                ) ?>"
+                                        class="cor-account-login-btn">
+
+                                        <i class="bi bi-box-arrow-in-right"></i>
 
                                         Login
 
                                     </a>
 
-                                </li>
 
-                                <li>
-
-                                    <a class="dropdown-item"
-                                        href="<?= BASE_URL ?>customer/register.php">
-
-                                        <i class="bi bi-person-plus me-2"></i>
+                                    <a
+                                        href="<?= productEscape(
+                                                    customerUrl('register.php')
+                                                ) ?>"
+                                        class="cor-account-register-btn">
 
                                         Create Account
 
                                     </a>
 
-                                </li>
+                                </div>
+
+
+                                <div class="dropdown-divider"></div>
+
+
+                                <a
+                                    class="dropdown-item"
+                                    href="<?= productEscape(
+                                                productUrl('seller/login.php')
+                                            ) ?>">
+
+                                    <i class="bi bi-shop"></i>
+
+                                    Seller Login
+
+                                </a>
+
 
                             <?php endif; ?>
 
-                        </ul>
+                        </div>
 
                     </div>
+
+
+                    <!-- WISHLIST -->
+
+                    <?php if ($navbarWishlistEnabled): ?>
+
+                        <a
+                            href="<?= productEscape(
+                                        $isLoggedIn
+                                            ? productUrl('wishlist.php')
+                                            : customerUrl('login.php')
+                                    ) ?>"
+                            class="header-action">
+
+                            <span class="action-icon-wrapper">
+
+                                <i class="bi bi-heart"></i>
+
+                                <span
+                                    class="action-count"
+                                    id="navbarWishlistCount">
+
+                                    <?= $navbarWishlistCount ?>
+
+                                </span>
+
+                            </span>
+
+                            <span class="action-label">
+
+                                Wishlist
+
+                            </span>
+
+                        </a>
+
+                    <?php else: ?>
+
+                        <button
+                            type="button"
+                            class="header-action cor-feature-disabled"
+                            title="Wishlist coming soon"
+                            aria-label="Wishlist coming soon"
+                            disabled>
+
+                            <span class="action-icon-wrapper">
+
+                                <i class="bi bi-heart"></i>
+
+                                <span
+                                    class="action-count"
+                                    id="navbarWishlistCount">0</span>
+
+                            </span>
+
+                            <span class="action-label">
+
+                                Wishlist
+
+                            </span>
+
+                        </button>
+
+                    <?php endif; ?>
+
+
+                    <!-- SHOPPING CART -->
+
+                    <?php if ($navbarCartEnabled): ?>
+
+                        <a
+                            href="<?= productEscape(
+                                        $isLoggedIn
+                                            ? productUrl('cart.php')
+                                            : customerUrl('login.php')
+                                    ) ?>"
+                            class="header-action">
+
+                            <span class="action-icon-wrapper">
+
+                                <i class="bi bi-bag"></i>
+
+                                <span
+                                    class="action-count"
+                                    id="navbarCartCount">
+
+                                    <?= $navbarCartCount ?>
+
+                                </span>
+
+                            </span>
+
+                            <span class="action-label">
+
+                                Cart
+
+                            </span>
+
+                        </a>
+
+                    <?php else: ?>
+
+                        <button
+                            type="button"
+                            class="header-action cor-feature-disabled"
+                            title="Shopping cart coming soon"
+                            aria-label="Shopping cart coming soon"
+                            disabled>
+
+                            <span class="action-icon-wrapper">
+
+                                <i class="bi bi-bag"></i>
+
+                                <span
+                                    class="action-count"
+                                    id="navbarCartCount">0</span>
+
+                            </span>
+
+                            <span class="action-label">
+
+                                Cart
+
+                            </span>
+
+                        </button>
+
+                    <?php endif; ?>
+
+
+                    <!-- MOBILE MENU TOGGLE -->
+
+                    <button
+                        type="button"
+                        class="cor-mobile-menu-btn d-lg-none"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#publicMobileMenu"
+                        aria-controls="publicMobileMenu"
+                        aria-label="Open navigation menu">
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
 
                 </div>
 
             </div>
 
 
-            <!-- Mobile Search Bar -->
+            <!-- MOBILE PRODUCT SEARCH -->
 
-            <div class="col-12 d-lg-none">
+            <div class="cor-mobile-search">
 
-                <form action="<?= BASE_URL ?>products.php"
-                    method="GET">
+                <form
+                    action="<?= productEscape(
+                                productCatalogueUrl()
+                            ) ?>"
+                    method="GET"
+                    class="navbar-search-form"
+                    role="search"
+                    aria-label="Search clothing products">
 
-                    <div class="input-group">
+                    <input
+                        type="search"
+                        name="search"
+                        class="navbar-search-input"
+                        placeholder="Search clothes, brands and more..."
+                        value="<?= productEscape($navbarSearch) ?>"
+                        maxlength="150"
+                        aria-label="Search products">
 
-                        <input
-                            type="search"
-                            name="search"
-                            class="form-control navbar-search-input"
-                            placeholder="Search for clothes..."
-                            aria-label="Search products"
-                            value="<?= htmlspecialchars(
-                                        $searchKeyword,
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    ) ?>">
+                    <button
+                        type="submit"
+                        class="navbar-search-btn"
+                        aria-label="Submit product search">
 
-                        <button
-                            type="submit"
-                            class="btn navbar-search-btn"
-                            aria-label="Search">
+                        <i class="bi bi-search"></i>
 
-                            <i class="bi bi-search"></i>
-
-                        </button>
-
-                    </div>
+                    </button>
 
                 </form>
 
@@ -354,396 +726,296 @@ if (!is_string($searchKeyword)) {
 
     </div>
 
-</header>
 
+    <!-- ==================================================
+         10. DESKTOP NAVIGATION
+    =================================================== -->
 
-<!-- Main Navigation -->
+    <nav
+        class="main-navbar d-none d-lg-block"
+        aria-label="Main navigation">
 
-<nav class="navbar navbar-expand-lg main-navbar"
-    aria-label="Main navigation">
+        <div class="container-fluid cor-header-container">
 
-    <div class="container">
+            <div class="cor-navbar-layout">
 
 
-        <!-- Mobile Menu Toggle -->
+                <ul class="nav cor-navbar-links">
 
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#mainNavigation"
-            aria-controls="mainNavigation"
-            aria-expanded="false"
-            aria-label="Toggle navigation">
 
-            <i class="bi bi-list"></i>
+                    <!-- HOME -->
 
-            <span class="ms-1">Menu</span>
+                    <li class="nav-item">
 
-        </button>
+                        <a
+                            class="nav-link <?= $navbarIsHome
+                                                ? 'active'
+                                                : '' ?>"
+                            href="<?= productEscape(BASE_URL) ?>">
 
+                            <i class="bi bi-house-door"></i>
 
-        <!-- Mobile Seller Button -->
+                            Home
 
-        <a href="<?= BASE_URL ?>seller/register.php"
-            class="btn become-seller-btn d-lg-none">
+                        </a>
 
-            <i class="bi bi-shop me-1"></i>
+                    </li>
 
-            Become a Seller
 
-        </a>
+                    <!-- ALL PRODUCTS -->
 
+                    <li class="nav-item">
 
-        <!-- Navigation Links -->
+                        <a
+                            class="nav-link <?= (
+                                                $navbarIsCatalogue
+                                                && $navbarListingType === ''
+                                                && $navbarCategoryId === 0
+                                            ) ? 'active' : '' ?>"
+                            href="<?= productEscape(
+                                        productCatalogueUrl()
+                                    ) ?>">
 
-        <div class="collapse navbar-collapse"
-            id="mainNavigation">
+                            All Products
 
-            <ul class="navbar-nav me-auto">
+                        </a>
 
+                    </li>
 
-                <!-- Home -->
 
-                <li class="nav-item">
+                    <!-- DYNAMIC CATEGORY DROPDOWNS -->
 
-                    <a class="nav-link
-                        <?= $currentPage === 'index.php'
-                            ? 'active'
-                            : '' ?>"
-                        href="<?= BASE_URL ?>">
+                    <?php foreach ($navbarCategories as $category): ?>
 
-                        Home
+                        <?php
 
-                    </a>
+                        $categoryId = (int) $category['id'];
 
-                </li>
+                        $categoryName = $category['name'];
 
+                        $categoryKey = strtolower(
+                            trim($categoryName)
+                        );
 
-                <!-- Men -->
+                        $categoryIcon =
+                            $navbarCategoryIcons[$categoryKey]
+                            ?? 'bi-grid';
 
-                <li class="nav-item dropdown">
+                        $categoryChildren =
+                            $navbarCategoryGroups[$categoryId]
+                            ?? [];
 
-                    <a class="nav-link dropdown-toggle"
-                        href="#"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false">
+                        $categoryLink = productCatalogueUrl([
 
-                        Men
+                            'category_id' => $categoryId
 
-                    </a>
+                        ]);
 
-                    <ul class="dropdown-menu">
+                        $categoryActive =
+                            $navbarIsCatalogue
+                            && $navbarCategoryId === $categoryId;
 
-                        <li>
+                        ?>
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=men">
+                        <?php if (!empty($categoryChildren)): ?>
 
-                                All Men's Clothing
+                            <li class="nav-item dropdown">
 
-                            </a>
+                                <button
+                                    type="button"
+                                    class="nav-link dropdown-toggle
+                                           <?= $categoryActive
+                                                ? 'active'
+                                                : '' ?>"
+                                    id="navbarCategory<?= $categoryId ?>"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
 
-                        </li>
+                                    <?= productEscape($categoryName) ?>
 
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
+                                </button>
 
-                        <li>
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=men&category=sherwani">
+                                <ul
+                                    class="dropdown-menu cor-category-dropdown"
+                                    aria-labelledby="navbarCategory<?= $categoryId ?>">
 
-                                Sherwani
+                                    <li>
 
-                            </a>
+                                        <a
+                                            class="dropdown-item
+                                                   cor-view-category"
+                                            href="<?= productEscape(
+                                                        $categoryLink
+                                                    ) ?>">
 
-                        </li>
+                                            <i class="bi <?= productEscape(
+                                                                $categoryIcon
+                                                            ) ?>"></i>
 
-                        <li>
+                                            View All
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=men&category=kurta">
+                                            <?= productEscape(
+                                                $categoryName
+                                            ) ?>
 
-                                Kurta & Pajama
+                                        </a>
 
-                            </a>
+                                    </li>
 
-                        </li>
 
-                        <li>
+                                    <li>
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=men&category=suit">
+                                        <hr class="dropdown-divider">
 
-                                Suits & Blazers
+                                    </li>
 
-                            </a>
 
-                        </li>
+                                    <?php foreach (
+                                        $categoryChildren as $subcategory
+                                    ): ?>
 
-                        <li>
+                                        <?php
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=men&category=indo-western">
+                                        $subcategoryId =
+                                            (int) $subcategory['id'];
 
-                                Indo-Western
+                                        $subcategoryLink =
+                                            productCatalogueUrl([
 
-                            </a>
+                                                'category_id' =>
+                                                $categoryId,
 
-                        </li>
+                                                'subcategory_id' =>
+                                                $subcategoryId
 
-                        <li>
+                                            ]);
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=men&category=casual">
+                                        ?>
 
-                                Casual Wear
+                                        <li>
 
-                            </a>
+                                            <a
+                                                class="dropdown-item <?= (
+                                                                            $navbarIsCatalogue
+                                                                            && $navbarSubcategoryId
+                                                                            === $subcategoryId
+                                                                        ) ? 'active' : '' ?>"
+                                                href="<?= productEscape(
+                                                            $subcategoryLink
+                                                        ) ?>">
 
-                        </li>
+                                                <?= productEscape(
+                                                    $subcategory['name']
+                                                ) ?>
 
-                    </ul>
+                                            </a>
 
-                </li>
+                                        </li>
 
+                                    <?php endforeach; ?>
 
-                <!-- Women -->
+                                </ul>
 
-                <li class="nav-item dropdown">
+                            </li>
 
-                    <a class="nav-link dropdown-toggle"
-                        href="#"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false">
+                        <?php else: ?>
 
-                        Women
+                            <li class="nav-item">
 
-                    </a>
+                                <a
+                                    class="nav-link <?= $categoryActive
+                                                        ? 'active'
+                                                        : '' ?>"
+                                    href="<?= productEscape(
+                                                $categoryLink
+                                            ) ?>">
 
-                    <ul class="dropdown-menu">
+                                    <?= productEscape($categoryName) ?>
 
-                        <li>
+                                </a>
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=women">
+                            </li>
 
-                                All Women's Clothing
+                        <?php endif; ?>
 
-                            </a>
+                    <?php endforeach; ?>
 
-                        </li>
 
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
+                    <!-- RENT CLOTHES -->
 
-                        <li>
+                    <li class="nav-item">
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=women&category=lehenga">
+                        <a
+                            class="nav-link <?= (
+                                                $navbarIsCatalogue
+                                                && $navbarListingType === 'rent'
+                                            ) ? 'active' : '' ?>"
+                            href="<?= productEscape(
+                                        productCatalogueUrl([
+                                            'listing_type' => 'rent'
+                                        ])
+                                    ) ?>">
 
-                                Lehenga
+                            Rent Clothes
 
-                            </a>
+                        </a>
 
-                        </li>
+                    </li>
 
-                        <li>
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=women&category=saree">
+                    <!-- BUY CLOTHES -->
 
-                                Saree
+                    <li class="nav-item">
 
-                            </a>
+                        <a
+                            class="nav-link <?= (
+                                                $navbarIsCatalogue
+                                                && $navbarListingType === 'sell'
+                                            ) ? 'active' : '' ?>"
+                            href="<?= productEscape(
+                                        productCatalogueUrl([
+                                            'listing_type' => 'sell'
+                                        ])
+                                    ) ?>">
 
-                        </li>
+                            Buy Clothes
 
-                        <li>
+                        </a>
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=women&category=gown">
+                    </li>
 
-                                Gowns
 
-                            </a>
+                    <!-- NEW ARRIVALS -->
 
-                        </li>
+                    <li class="nav-item">
 
-                        <li>
+                        <a
+                            class="nav-link"
+                            href="<?= productEscape(
+                                        productCatalogueUrl([
+                                            'sort' => 'newest'
+                                        ])
+                                    ) ?>">
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=women&category=salwar-suit">
+                            New Arrivals
 
-                                Salwar Suits
+                        </a>
 
-                            </a>
+                    </li>
 
-                        </li>
+                </ul>
 
-                        <li>
 
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=women&category=western">
+                <!-- BECOME A SELLER -->
 
-                                Western Wear
+                <a
+                    href="<?= productEscape(
+                                productUrl('seller/register.php')
+                            ) ?>"
+                    class="become-seller-btn">
 
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </li>
-
-
-                <!-- Kids -->
-
-                <li class="nav-item dropdown">
-
-                    <a class="nav-link dropdown-toggle"
-                        href="#"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false">
-
-                        Kids
-
-                    </a>
-
-                    <ul class="dropdown-menu">
-
-                        <li>
-
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=kids">
-
-                                All Kids' Clothing
-
-                            </a>
-
-                        </li>
-
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-
-                        <li>
-
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=kids&category=boys">
-
-                                Boys Clothing
-
-                            </a>
-
-                        </li>
-
-                        <li>
-
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=kids&category=girls">
-
-                                Girls Clothing
-
-                            </a>
-
-                        </li>
-
-                        <li>
-
-                            <a class="dropdown-item"
-                                href="<?= BASE_URL ?>products.php?gender=kids&category=traditional">
-
-                                Traditional Wear
-
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </li>
-
-
-                <!-- Rent Clothes -->
-
-                <li class="nav-item">
-
-                    <a class="nav-link"
-                        href="<?= BASE_URL ?>products.php?type=rent">
-
-                        <i class="bi bi-calendar2-check me-1"></i>
-
-                        Rent Clothes
-
-                    </a>
-
-                </li>
-
-
-                <!-- Buy Clothes -->
-
-                <li class="nav-item">
-
-                    <a class="nav-link"
-                        href="<?= BASE_URL ?>products.php?type=sell">
-
-                        <i class="bi bi-bag-check me-1"></i>
-
-                        Buy Clothes
-
-                    </a>
-
-                </li>
-
-
-                <!-- Newly Added -->
-
-                <li class="nav-item">
-
-                    <a class="nav-link"
-                        href="<?= BASE_URL ?>products.php?sort=newest">
-
-                        New Arrivals
-
-                    </a>
-
-                </li>
-
-
-                <!-- About Us -->
-
-                <li class="nav-item">
-
-                    <a class="nav-link
-                        <?= $currentPage === 'about-us.php'
-                            ? 'active'
-                            : '' ?>"
-                        href="<?= BASE_URL ?>about-us.php">
-
-                        About Us
-
-                    </a>
-
-                </li>
-
-            </ul>
-
-
-            <!-- Desktop Seller Button -->
-
-            <div class="d-none d-lg-block">
-
-                <a href="<?= BASE_URL ?>seller/register.php"
-                    class="btn become-seller-btn">
-
-                    <i class="bi bi-shop me-2"></i>
+                    <i class="bi bi-shop"></i>
 
                     Become a Seller
 
@@ -753,6 +1025,415 @@ if (!is_string($searchKeyword)) {
 
         </div>
 
+    </nav>
+
+</header>
+
+
+<!-- ======================================================
+     11. MOBILE NAVIGATION OFFCANVAS
+======================================================= -->
+
+<div
+    class="offcanvas offcanvas-start cor-mobile-offcanvas"
+    tabindex="-1"
+    id="publicMobileMenu"
+    aria-labelledby="publicMobileMenuLabel">
+
+    <div class="offcanvas-header">
+
+        <div>
+
+            <h5
+                class="offcanvas-title"
+                id="publicMobileMenuLabel">
+
+                ClothOnRent
+
+            </h5>
+
+            <small>RENT. WEAR. REPEAT.</small>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close navigation menu"></button>
+
     </div>
 
-</nav>
+
+    <div class="offcanvas-body">
+
+
+        <!-- MOBILE CUSTOMER INFORMATION -->
+
+        <div class="cor-mobile-account">
+
+            <?php if ($isLoggedIn): ?>
+
+                <div class="cor-account-avatar">
+
+                    <?= productEscape(
+                        customerInitials($userName)
+                    ) ?>
+
+                </div>
+
+                <div>
+
+                    <strong>
+
+                        <?= productEscape($userName) ?>
+
+                    </strong>
+
+                    <a href="<?= productEscape(
+                                    customerUrl('dashboard.php')
+                                ) ?>">
+
+                        My Account
+
+                    </a>
+
+                </div>
+
+            <?php else: ?>
+
+                <div class="cor-mobile-guest">
+
+                    <h6>Welcome to ClothOnRent</h6>
+
+                    <div class="cor-mobile-account-actions">
+
+                        <a
+                            href="<?= productEscape(
+                                        customerUrl('login.php')
+                                    ) ?>"
+                            class="cor-account-login-btn">
+
+                            Login
+
+                        </a>
+
+                        <a
+                            href="<?= productEscape(
+                                        customerUrl('register.php')
+                                    ) ?>"
+                            class="cor-account-register-btn">
+
+                            Register
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            <?php endif; ?>
+
+        </div>
+
+
+        <!-- MOBILE MAIN LINKS -->
+
+        <nav
+            class="cor-mobile-nav"
+            aria-label="Mobile navigation">
+
+            <a
+                class="cor-mobile-nav-link"
+                href="<?= productEscape(BASE_URL) ?>">
+
+                <i class="bi bi-house-door"></i>
+
+                Home
+
+            </a>
+
+
+            <a
+                class="cor-mobile-nav-link"
+                href="<?= productEscape(
+                            productCatalogueUrl()
+                        ) ?>">
+
+                <i class="bi bi-grid"></i>
+
+                All Products
+
+            </a>
+
+
+            <div class="cor-mobile-section-label">
+
+                SHOP BY CATEGORY
+
+            </div>
+
+
+            <!-- MOBILE DYNAMIC CATEGORIES -->
+
+            <div
+                class="accordion cor-mobile-category-accordion"
+                id="mobileCategoryAccordion">
+
+                <?php foreach ($navbarCategories as $category): ?>
+
+                    <?php
+
+                    $mobileCategoryId = (int) $category['id'];
+
+                    $mobileCategoryName = $category['name'];
+
+                    $mobileCategoryKey = strtolower(
+                        trim($mobileCategoryName)
+                    );
+
+                    $mobileCategoryIcon =
+                        $navbarCategoryIcons[$mobileCategoryKey]
+                        ?? 'bi-grid';
+
+                    $mobileChildren =
+                        $navbarCategoryGroups[$mobileCategoryId]
+                        ?? [];
+
+                    $mobileCategoryUrl =
+                        productCatalogueUrl([
+
+                            'category_id' => $mobileCategoryId
+
+                        ]);
+
+                    ?>
+
+                    <?php if (!empty($mobileChildren)): ?>
+
+                        <div class="accordion-item">
+
+                            <h2 class="accordion-header">
+
+                                <button
+                                    class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#mobileCategory<?= $mobileCategoryId ?>"
+                                    aria-expanded="false"
+                                    aria-controls="mobileCategory<?= $mobileCategoryId ?>">
+
+                                    <i class="bi <?= productEscape(
+                                                        $mobileCategoryIcon
+                                                    ) ?>"></i>
+
+                                    <?= productEscape(
+                                        $mobileCategoryName
+                                    ) ?>
+
+                                </button>
+
+                            </h2>
+
+
+                            <div
+                                id="mobileCategory<?= $mobileCategoryId ?>"
+                                class="accordion-collapse collapse"
+                                data-bs-parent="#mobileCategoryAccordion">
+
+                                <div class="accordion-body">
+
+                                    <a
+                                        class="cor-mobile-subcategory-link"
+                                        href="<?= productEscape(
+                                                    $mobileCategoryUrl
+                                                ) ?>">
+
+                                        View All
+
+                                        <?= productEscape(
+                                            $mobileCategoryName
+                                        ) ?>
+
+                                    </a>
+
+
+                                    <?php foreach (
+                                        $mobileChildren as $subcategory
+                                    ): ?>
+
+                                        <a
+                                            class="cor-mobile-subcategory-link"
+                                            href="<?= productEscape(
+                                                        productCatalogueUrl([
+
+                                                            'category_id' =>
+                                                            $mobileCategoryId,
+
+                                                            'subcategory_id' =>
+                                                            (int) $subcategory['id']
+
+                                                        ])
+                                                    ) ?>">
+
+                                            <?= productEscape(
+                                                $subcategory['name']
+                                            ) ?>
+
+                                        </a>
+
+                                    <?php endforeach; ?>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    <?php else: ?>
+
+                        <a
+                            class="cor-mobile-nav-link"
+                            href="<?= productEscape(
+                                        $mobileCategoryUrl
+                                    ) ?>">
+
+                            <i class="bi <?= productEscape(
+                                                $mobileCategoryIcon
+                                            ) ?>"></i>
+
+                            <?= productEscape(
+                                $mobileCategoryName
+                            ) ?>
+
+                        </a>
+
+                    <?php endif; ?>
+
+                <?php endforeach; ?>
+
+            </div>
+
+
+            <div class="cor-mobile-section-label">
+
+                EXPLORE COLLECTIONS
+
+            </div>
+
+
+            <a
+                class="cor-mobile-nav-link"
+                href="<?= productEscape(
+                            productCatalogueUrl([
+                                'listing_type' => 'rent'
+                            ])
+                        ) ?>">
+
+                <i class="bi bi-calendar-heart"></i>
+
+                Rent Clothes
+
+            </a>
+
+
+            <a
+                class="cor-mobile-nav-link"
+                href="<?= productEscape(
+                            productCatalogueUrl([
+                                'listing_type' => 'sell'
+                            ])
+                        ) ?>">
+
+                <i class="bi bi-bag-check"></i>
+
+                Buy Clothes
+
+            </a>
+
+
+            <a
+                class="cor-mobile-nav-link"
+                href="<?= productEscape(
+                            productCatalogueUrl([
+                                'sort' => 'newest'
+                            ])
+                        ) ?>">
+
+                <i class="bi bi-stars"></i>
+
+                New Arrivals
+
+            </a>
+
+
+            <div class="cor-mobile-section-label">
+
+                SELLER CORNER
+
+            </div>
+
+
+            <a
+                class="cor-mobile-nav-link"
+                href="<?= productEscape(
+                            productUrl('seller/register.php')
+                        ) ?>">
+
+                <i class="bi bi-shop-window"></i>
+
+                Become a Seller
+
+            </a>
+
+
+            <a
+                class="cor-mobile-nav-link"
+                href="<?= productEscape(
+                            productUrl('seller/login.php')
+                        ) ?>">
+
+                <i class="bi bi-box-arrow-in-right"></i>
+
+                Seller Login
+
+            </a>
+
+        </nav>
+
+
+        <!-- MOBILE LOGOUT -->
+
+        <?php if ($isLoggedIn): ?>
+
+            <form
+                method="POST"
+                action="<?= productEscape(
+                            customerUrl('logout.php')
+                        ) ?>"
+                class="cor-mobile-logout-form">
+
+                <?php customerCsrfField(); ?>
+
+                <button
+                    type="submit"
+                    class="cor-mobile-logout-btn">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Logout
+
+                </button>
+
+            </form>
+
+        <?php endif; ?>
+
+    </div>
+
+</div>
+
+
+<!-- Skip navigation destination -->
+
+<div id="publicMainContent" tabindex="-1"></div>

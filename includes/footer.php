@@ -1,114 +1,402 @@
 <?php
 
-require_once __DIR__ . '/../config/config.php';
+/* ==========================================================
+   CLOTHONRENT - PUBLIC FOOTER
+   File: includes/footer.php
+========================================================== */
 
-$currentYear = date('Y');
+require_once __DIR__ . '/../config/config.php';
+require_once ROOT_PATH . '/includes/product-common.php';
+require_once ROOT_PATH . '/customer/includes/common.php';
+
+
+/* ==========================================================
+   1. CUSTOMER SESSION
+========================================================== */
+
+$footerCustomer = customerCurrentUser();
+
+$footerIsLoggedIn = $footerCustomer !== null;
+
+$footerCurrentYear = date('Y');
+
+
+/* ==========================================================
+   2. FETCH FOOTER CATEGORIES
+========================================================== */
+
+$footerCategories = [];
+
+try {
+
+    if (
+        isset($navbarCategories)
+        && is_array($navbarCategories)
+    ) {
+
+        $footerCategories = $navbarCategories;
+    } else {
+
+        $footerCategories = productGetCategories();
+    }
+} catch (Throwable $exception) {
+
+    error_log(
+        'ClothOnRent Footer Error: '
+            . $exception->getMessage()
+    );
+}
+
+
+/* ==========================================================
+   3. FOOTER LINK CONFIGURATION
+========================================================== */
+
+$footerShoppingLinks = [
+
+    [
+        'label' => 'All Products',
+        'url' => productCatalogueUrl(),
+        'file' => 'products.php'
+    ],
+
+    [
+        'label' => 'Rent Clothes',
+        'url' => productCatalogueUrl([
+            'listing_type' => 'rent'
+        ]),
+        'file' => 'products.php'
+    ],
+
+    [
+        'label' => 'Buy Clothes',
+        'url' => productCatalogueUrl([
+            'listing_type' => 'sell'
+        ]),
+        'file' => 'products.php'
+    ],
+
+    [
+        'label' => 'New Arrivals',
+        'url' => productCatalogueUrl([
+            'sort' => 'newest'
+        ]),
+        'file' => 'products.php'
+    ]
+
+];
+
+
+$footerCompanyLinks = [
+
+    [
+        'label' => 'About Us',
+        'file' => 'about-us.php'
+    ],
+
+    [
+        'label' => 'Contact Us',
+        'file' => 'contact-us.php'
+    ],
+
+    [
+        'label' => 'Frequently Asked Questions',
+        'file' => 'faq.php'
+    ],
+
+    [
+        'label' => 'Become a Seller',
+        'file' => 'seller/register.php'
+    ],
+
+    [
+        'label' => 'Seller Login',
+        'file' => 'seller/login.php'
+    ]
+
+];
+
+
+$footerPolicyLinks = [
+
+    [
+        'label' => 'Privacy Policy',
+        'file' => 'privacy-policy.php'
+    ],
+
+    [
+        'label' => 'Terms & Conditions',
+        'file' => 'terms-and-conditions.php'
+    ],
+
+    [
+        'label' => 'Rental Policy',
+        'file' => 'rental-policy.php'
+    ],
+
+    [
+        'label' => 'Refund Policy',
+        'file' => 'refund-policy.php'
+    ]
+
+];
+
+
+/* ==========================================================
+   4. CUSTOMER ACCOUNT LINKS
+========================================================== */
+
+if ($footerIsLoggedIn) {
+
+    $footerAccountLinks = [
+
+        [
+            'label' => 'My Dashboard',
+            'file' => 'customer/dashboard.php'
+        ],
+
+        [
+            'label' => 'My Profile',
+            'file' => 'customer/profile.php'
+        ],
+
+        [
+            'label' => 'My Addresses',
+            'file' => 'customer/addresses/list.php'
+        ],
+
+        [
+            'label' => 'Change Password',
+            'file' => 'customer/change-password.php'
+        ]
+
+    ];
+} else {
+
+    $footerAccountLinks = [
+
+        [
+            'label' => 'Customer Login',
+            'file' => 'customer/login.php'
+        ],
+
+        [
+            'label' => 'Create Account',
+            'file' => 'customer/register.php'
+        ]
+
+    ];
+}
+
+
+/* ==========================================================
+   5. FOOTER LINK RENDERER
+========================================================== */
+
+if (!function_exists('publicFooterLink')) {
+
+    function publicFooterLink(array $link): void
+    {
+
+        $label = $link['label'] ?? '';
+
+        $file = $link['file'] ?? '';
+
+        $url = $link['url'] ?? productUrl($file);
+
+        $available = $file !== ''
+            && is_file(ROOT_PATH . '/' . $file);
+
+        if ($available) {
+
+?>
+
+            <a href="<?= productEscape($url) ?>">
+
+                <?= productEscape($label) ?>
+
+            </a>
+
+        <?php
+
+        } else {
+
+        ?>
+
+            <span
+                class="cor-footer-disabled-link"
+                aria-disabled="true"
+                title="Coming soon">
+
+                <?= productEscape($label) ?>
+
+                <small>Coming Soon</small>
+
+            </span>
+
+<?php
+
+        }
+    }
+}
+
+
+/* ==========================================================
+   6. OPTIONAL BUSINESS CONTACT CONFIGURATION
+========================================================== */
+
+/*
+ * Add actual business contact information in config.php
+ * when it becomes available.
+ */
+
+$footerSupportEmail = defined('SUPPORT_EMAIL')
+    ? trim((string) SUPPORT_EMAIL)
+    : '';
+
+$footerSupportPhone = defined('SUPPORT_PHONE')
+    ? trim((string) SUPPORT_PHONE)
+    : '';
+
+$footerHasEmail = filter_var(
+    $footerSupportEmail,
+    FILTER_VALIDATE_EMAIL
+) !== false;
+
+$footerPhoneHref = preg_replace(
+    '/[^0-9+]/',
+    '',
+    $footerSupportPhone
+);
+
+
+/* ==========================================================
+   7. OPTIONAL SOCIAL MEDIA CONFIGURATION
+========================================================== */
+
+$footerSocialLinks = [
+
+    [
+        'label' => 'Instagram',
+        'icon' => 'bi-instagram',
+        'url' => defined('SOCIAL_INSTAGRAM')
+            ? SOCIAL_INSTAGRAM
+            : ''
+    ],
+
+    [
+        'label' => 'Facebook',
+        'icon' => 'bi-facebook',
+        'url' => defined('SOCIAL_FACEBOOK')
+            ? SOCIAL_FACEBOOK
+            : ''
+    ],
+
+    [
+        'label' => 'YouTube',
+        'icon' => 'bi-youtube',
+        'url' => defined('SOCIAL_YOUTUBE')
+            ? SOCIAL_YOUTUBE
+            : ''
+    ],
+
+    [
+        'label' => 'WhatsApp',
+        'icon' => 'bi-whatsapp',
+        'url' => defined('SOCIAL_WHATSAPP')
+            ? SOCIAL_WHATSAPP
+            : ''
+    ]
+
+];
 
 ?>
 
 
-<!-- =====================================
-     WEBSITE SERVICE FEATURES
-====================================== -->
+<footer class="cor-footer">
 
-<section class="footer-features">
 
-    <div class="container">
+    <!-- ==================================================
+         8. FOOTER BENEFITS STRIP
+    =================================================== -->
 
-        <div class="row g-4">
+    <div class="cor-footer-benefits">
 
-            <!-- Verified Sellers -->
+        <div class="container-fluid cor-footer-container">
 
-            <div class="col-6 col-lg-3">
+            <div class="row g-3">
 
-                <div class="footer-feature-item">
 
-                    <div class="footer-feature-icon">
+                <div class="col-6 col-lg-3">
+
+                    <div class="cor-footer-benefit">
 
                         <i class="bi bi-patch-check"></i>
 
-                    </div>
+                        <div>
 
-                    <div class="footer-feature-content">
+                            <strong>Verified Sellers</strong>
 
-                        <h6>Verified Sellers</h6>
+                            <small>Approved clothing owners</small>
 
-                        <p>Trusted clothing owners</p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Secure Payments -->
-
-            <div class="col-6 col-lg-3">
-
-                <div class="footer-feature-item">
-
-                    <div class="footer-feature-icon">
-
-                        <i class="bi bi-shield-lock"></i>
-
-                    </div>
-
-                    <div class="footer-feature-content">
-
-                        <h6>Secure Payments</h6>
-
-                        <p>Safe transactions</p>
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="cor-footer-benefit">
+
+                        <i class="bi bi-wallet2"></i>
+
+                        <div>
+
+                            <strong>Affordable Fashion</strong>
+
+                            <small>Style for every budget</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
 
-            <!-- Easy Delivery -->
+                <div class="col-6 col-lg-3">
 
-            <div class="col-6 col-lg-3">
+                    <div class="cor-footer-benefit">
 
-                <div class="footer-feature-item">
+                        <i class="bi bi-arrow-repeat"></i>
 
-                    <div class="footer-feature-icon">
+                        <div>
+
+                            <strong>Sustainable Shopping</strong>
+
+                            <small>Reuse and reduce waste</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="cor-footer-benefit">
 
                         <i class="bi bi-truck"></i>
 
-                    </div>
+                        <div>
 
-                    <div class="footer-feature-content">
+                            <strong>Flexible Delivery</strong>
 
-                        <h6>Easy Delivery</h6>
+                            <small>Delivery or self pickup</small>
 
-                        <p>At your doorstep</p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Customer Support -->
-
-            <div class="col-6 col-lg-3">
-
-                <div class="footer-feature-item">
-
-                    <div class="footer-feature-icon">
-
-                        <i class="bi bi-headset"></i>
-
-                    </div>
-
-                    <div class="footer-feature-content">
-
-                        <h6>Customer Support</h6>
-
-                        <p>Here to help you</p>
+                        </div>
 
                     </div>
 
@@ -120,99 +408,350 @@ $currentYear = date('Y');
 
     </div>
 
-</section>
+
+    <!-- ==================================================
+         9. MAIN FOOTER
+    =================================================== -->
+
+    <div class="cor-footer-main">
+
+        <div class="container-fluid cor-footer-container">
+
+            <div class="row g-4 g-xl-5">
 
 
-<!-- =====================================
-     MAIN FOOTER
-====================================== -->
+                <!-- BRAND INFORMATION -->
 
-<footer class="main-footer">
+                <div class="col-lg-4 col-xl-3">
 
-    <div class="container">
+                    <div class="cor-footer-brand">
 
-        <div class="row g-4 footer-top">
+                        <a
+                            href="<?= productEscape(BASE_URL) ?>"
+                            class="cor-footer-logo">
 
+                            <i class="bi bi-bag-heart"></i>
 
-            <!-- Company Information -->
+                            <span>
 
-            <div class="col-lg-4 col-md-6">
+                                Cloth<span>OnRent</span>
 
-                <div class="footer-about">
-
-                    <a href="<?= BASE_URL ?>"
-                        class="footer-logo">
-
-                        ClothOnRent<span>.</span>
-
-                    </a>
-
-                    <p class="footer-tagline">
-
-                        Fashion for everyone
-
-                    </p>
-
-                    <p class="footer-description">
-
-                        Cloth On Rent is a peer-to-peer fashion
-                        marketplace where you can buy, sell and
-                        rent premium clothes directly from
-                        clothing owners.
-
-                        Discover beautiful outfits for every
-                        occasion at affordable prices.
-
-                    </p>
-
-
-                    <!-- Social Media -->
-
-                    <h6 class="footer-social-title">
-
-                        Follow Us
-
-                    </h6>
-
-                    <div class="footer-social-links">
-
-                        <!-- Replace these URLs with actual profiles -->
-
-                        <a href="https://www.facebook.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Facebook">
-
-                            <i class="bi bi-facebook"></i>
+                            </span>
 
                         </a>
 
-                        <a href="https://www.instagram.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Instagram">
 
-                            <i class="bi bi-instagram"></i>
+                        <div class="cor-footer-tagline">
 
-                        </a>
+                            RENT. WEAR. REPEAT.
 
-                        <a href="https://www.youtube.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="YouTube">
+                        </div>
 
-                            <i class="bi bi-youtube"></i>
 
-                        </a>
+                        <p class="cor-footer-description">
 
-                        <a href="https://www.linkedin.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="LinkedIn">
+                            ClothOnRent is a fashion marketplace
 
-                            <i class="bi bi-linkedin"></i>
+                            connecting clothing owners directly
 
-                        </a>
+                            with customers who want to buy or
+
+                            rent beautiful outfits at affordable
+
+                            prices.
+
+                        </p>
+
+
+                        <div class="cor-footer-contact">
+
+
+                            <?php if ($footerHasEmail): ?>
+
+                                <a
+                                    href="mailto:<?= productEscape(
+                                                        $footerSupportEmail
+                                                    ) ?>">
+
+                                    <i class="bi bi-envelope"></i>
+
+                                    <?= productEscape(
+                                        $footerSupportEmail
+                                    ) ?>
+
+                                </a>
+
+                            <?php endif; ?>
+
+
+                            <?php if ($footerPhoneHref !== ''): ?>
+
+                                <a
+                                    href="tel:<?= productEscape(
+                                                    $footerPhoneHref
+                                                ) ?>">
+
+                                    <i class="bi bi-telephone"></i>
+
+                                    <?= productEscape(
+                                        $footerSupportPhone
+                                    ) ?>
+
+                                </a>
+
+                            <?php endif; ?>
+
+
+                            <div>
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                India
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SOCIAL MEDIA -->
+
+                        <div class="cor-footer-social">
+
+                            <?php foreach (
+                                $footerSocialLinks as $social
+                            ): ?>
+
+                                <?php
+
+                                $socialUrl = trim(
+                                    (string) $social['url']
+                                );
+
+                                $validSocialUrl =
+                                    filter_var(
+                                        $socialUrl,
+                                        FILTER_VALIDATE_URL
+                                    )
+                                    && strtolower(
+                                        (string) parse_url(
+                                            $socialUrl,
+                                            PHP_URL_SCHEME
+                                        )
+                                    ) === 'https';
+
+                                ?>
+
+                                <?php if ($validSocialUrl): ?>
+
+                                    <a
+                                        href="<?= productEscape(
+                                                    $socialUrl
+                                                ) ?>"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="<?= productEscape(
+                                                        $social['label']
+                                                    ) ?>"
+                                        title="<?= productEscape(
+                                                    $social['label']
+                                                ) ?>">
+
+                                        <i class="bi <?= productEscape(
+                                                            $social['icon']
+                                                        ) ?>"></i>
+
+                                    </a>
+
+                                <?php endif; ?>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SHOPPING LINKS -->
+
+                <div class="col-6 col-md-3 col-lg-2">
+
+                    <div class="cor-footer-column">
+
+                        <h3>Shop With Us</h3>
+
+                        <ul class="cor-footer-links">
+
+                            <?php foreach (
+                                $footerShoppingLinks as $link
+                            ): ?>
+
+                                <li>
+
+                                    <?php publicFooterLink($link); ?>
+
+                                </li>
+
+                            <?php endforeach; ?>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DYNAMIC CATEGORIES -->
+
+                <div class="col-6 col-md-3 col-lg-2">
+
+                    <div class="cor-footer-column">
+
+                        <h3>Categories</h3>
+
+                        <ul class="cor-footer-links">
+
+                            <?php foreach (
+                                $footerCategories as $category
+                            ): ?>
+
+                                <li>
+
+                                    <a href="<?= productEscape(
+                                                    productCatalogueUrl([
+
+                                                        'category_id' =>
+                                                        (int) $category['id']
+
+                                                    ])
+                                                ) ?>">
+
+                                        <?= productEscape(
+                                            $category['name']
+                                        ) ?>
+
+                                    </a>
+
+                                </li>
+
+                            <?php endforeach; ?>
+
+
+                            <?php if (empty($footerCategories)): ?>
+
+                                <li>
+
+                                    <a href="<?= productEscape(
+                                                    productCatalogueUrl()
+                                                ) ?>">
+
+                                        Explore Collections
+
+                                    </a>
+
+                                </li>
+
+                            <?php endif; ?>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER ACCOUNT -->
+
+                <div class="col-6 col-md-3 col-lg-2">
+
+                    <div class="cor-footer-column">
+
+                        <h3>My Account</h3>
+
+                        <ul class="cor-footer-links">
+
+                            <?php foreach (
+                                $footerAccountLinks as $link
+                            ): ?>
+
+                                <li>
+
+                                    <?php publicFooterLink($link); ?>
+
+                                </li>
+
+                            <?php endforeach; ?>
+
+
+                            <li>
+
+                                <span class="cor-footer-disabled-link">
+
+                                    My Orders
+
+                                    <small>Coming Soon</small>
+
+                                </span>
+
+                            </li>
+
+
+                            <li>
+
+                                <span class="cor-footer-disabled-link">
+
+                                    My Rentals
+
+                                    <small>Coming Soon</small>
+
+                                </span>
+
+                            </li>
+
+
+                            <li>
+
+                                <span class="cor-footer-disabled-link">
+
+                                    My Wishlist
+
+                                    <small>Coming Soon</small>
+
+                                </span>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPANY INFORMATION -->
+
+                <div class="col-6 col-md-3 col-lg-2 col-xl-3">
+
+                    <div class="cor-footer-column">
+
+                        <h3>Company & Support</h3>
+
+                        <ul class="cor-footer-links">
+
+                            <?php foreach (
+                                $footerCompanyLinks as $link
+                            ): ?>
+
+                                <li>
+
+                                    <?php publicFooterLink($link); ?>
+
+                                </li>
+
+                            <?php endforeach; ?>
+
+                        </ul>
 
                     </div>
 
@@ -220,417 +759,118 @@ $currentYear = date('Y');
 
             </div>
 
+        </div>
 
-            <!-- Quick Links -->
+    </div>
 
-            <div class="col-lg-2 col-md-6 col-6">
 
-                <h5 class="footer-heading">
+    <!-- ==================================================
+         10. SELLER PROMOTION STRIP
+    =================================================== -->
 
-                    Quick Links
+    <div class="cor-footer-seller-strip">
 
-                </h5>
+        <div class="container-fluid cor-footer-container">
 
-                <ul class="footer-links">
+            <div class="cor-footer-seller-content">
 
-                    <li>
+                <div class="cor-footer-seller-text">
 
-                        <a href="<?= BASE_URL ?>">
+                    <div class="cor-footer-seller-icon">
 
-                            Home
+                        <i class="bi bi-shop-window"></i>
 
-                        </a>
+                    </div>
 
-                    </li>
+                    <div>
 
-                    <li>
+                        <h4>Turn Your Wardrobe Into Income</h4>
 
-                        <a href="<?= BASE_URL ?>products.php">
+                        <p>
 
-                            All Products
+                            List your clothes and connect with
 
-                        </a>
+                            customers on ClothOnRent.
 
-                    </li>
+                        </p>
 
-                    <li>
+                    </div>
 
-                        <a href="<?= BASE_URL ?>products.php?gender=men">
+                </div>
 
-                            Men's Clothing
 
-                        </a>
+                <a
+                    href="<?= productEscape(
+                                productUrl('seller/register.php')
+                            ) ?>"
+                    class="cor-footer-seller-btn">
 
-                    </li>
+                    Become a Seller
 
-                    <li>
-
-                        <a href="<?= BASE_URL ?>products.php?gender=women">
-
-                            Women's Clothing
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>products.php?gender=kids">
-
-                            Kids' Clothing
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>products.php?type=rent">
-
-                            Rent Clothes
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>products.php?type=sell">
-
-                            Buy Clothes
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>about-us.php">
-
-                            About Us
-
-                        </a>
-
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Customer Support -->
-
-            <div class="col-lg-3 col-md-6 col-6">
-
-                <h5 class="footer-heading">
-
-                    Customer Support
-
-                </h5>
-
-                <ul class="footer-links">
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>customer/profile.php">
-
-                            My Account
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>customer/my-orders.php">
-
-                            My Orders
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>customer/my-rentals.php">
-
-                            My Rentals
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>wishlist.php">
-
-                            My Wishlist
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>faq.php">
-
-                            Frequently Asked Questions
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>shipping-policy.php">
-
-                            Shipping & Delivery
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>return-refund-policy.php">
-
-                            Return & Refund Policy
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>contact-us.php">
-
-                            Contact Us
-
-                        </a>
-
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Seller Information -->
-
-            <div class="col-lg-3 col-md-6">
-
-                <h5 class="footer-heading">
-
-                    For Sellers
-
-                </h5>
-
-                <ul class="footer-links">
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>seller/register.php">
-
-                            Become a Seller
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>seller/login.php">
-
-                            Seller Login
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>how-it-works.php">
-
-                            How It Works
-
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a href="<?= BASE_URL ?>seller-guidelines.php">
-
-                            Seller Guidelines
-
-                        </a>
-
-                    </li>
-
-                </ul>
-
-
-                <!-- Seller Registration Button -->
-
-                <a href="<?= BASE_URL ?>seller/register.php"
-                    class="btn footer-seller-btn">
-
-                    <i class="bi bi-shop me-2"></i>
-
-                    Start Selling Today
+                    <i class="bi bi-arrow-right"></i>
 
                 </a>
 
-
-                <!-- Contact Information -->
-
-                <div class="footer-contact">
-
-                    <h6>Need Help?</h6>
-
-                    <div class="footer-contact-item">
-
-                        <i class="bi bi-envelope"></i>
-
-                        <a href="<?= BASE_URL ?>contact-us.php">
-
-                            Contact our support team
-
-                        </a>
-
-                    </div>
-
-                    <div class="footer-contact-item">
-
-                        <i class="bi bi-geo-alt"></i>
-
-                        <span>Gujarat, India</span>
-
-                    </div>
-
-                </div>
-
             </div>
 
         </div>
 
+    </div>
 
-        <!-- =====================================
-             PAYMENT METHODS
-        ====================================== -->
 
-        <div class="footer-payment-section">
+    <!-- ==================================================
+         11. POLICY LINKS
+    =================================================== -->
 
-            <div class="row align-items-center g-3">
+    <div class="cor-footer-policy-section">
 
-                <div class="col-md-6">
+        <div class="container-fluid cor-footer-container">
 
-                    <div class="footer-payment-title">
+            <nav
+                class="cor-footer-policy-links"
+                aria-label="Website policies">
 
-                        <i class="bi bi-credit-card me-2"></i>
+                <?php foreach (
+                    $footerPolicyLinks as $link
+                ): ?>
 
-                        Payment Methods (Coming Soon)
+                    <?php publicFooterLink($link); ?>
 
-                    </div>
+                <?php endforeach; ?>
 
-                </div>
-
-                <div class="col-md-6">
-
-                    <div class="footer-payment-methods">
-
-                        <span class="payment-method visa">
-
-                            VISA
-
-                        </span>
-
-                        <span class="payment-method mastercard">
-
-                            Mastercard
-
-                        </span>
-
-                        <span class="payment-method rupay">
-
-                            RuPay
-
-                        </span>
-
-                        <span class="payment-method upi">
-
-                            UPI
-
-                        </span>
-
-                        <span class="payment-method netbanking">
-
-                            Net Banking
-
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
+            </nav>
 
         </div>
 
+    </div>
 
-        <!-- =====================================
-             COPYRIGHT SECTION
-        ====================================== -->
 
-        <div class="footer-bottom">
+    <!-- ==================================================
+         12. COPYRIGHT SECTION
+    =================================================== -->
 
-            <div class="row align-items-center g-3">
+    <div class="cor-footer-bottom">
 
-                <div class="col-lg-6">
+        <div class="container-fluid cor-footer-container">
 
-                    <p class="footer-copyright">
+            <div class="cor-footer-bottom-layout">
 
-                        &copy; <?= $currentYear ?>
+                <p>
 
-                        <?= htmlspecialchars(
-                            APP_NAME,
-                            ENT_QUOTES,
-                            'UTF-8'
-                        ) ?>.
+                    &copy; <?= productEscape($footerCurrentYear) ?>
 
-                        All Rights Reserved.
+                    ClothOnRent. All Rights Reserved.
 
-                    </p>
+                </p>
 
-                </div>
 
-                <div class="col-lg-6">
+                <div class="cor-footer-made-in">
 
-                    <div class="footer-policy-links">
+                    Made with
 
-                        <a href="<?= BASE_URL ?>privacy-policy.php">
+                    <i class="bi bi-heart-fill"></i>
 
-                            Privacy Policy
-
-                        </a>
-
-                        <span>|</span>
-
-                        <a href="<?= BASE_URL ?>terms-and-conditions.php">
-
-                            Terms & Conditions
-
-                        </a>
-
-                        <span>|</span>
-
-                        <a href="<?= BASE_URL ?>return-refund-policy.php">
-
-                            Refund Policy
-
-                        </a>
-
-                    </div>
+                    in India
 
                 </div>
 
@@ -643,35 +883,61 @@ $currentYear = date('Y');
 </footer>
 
 
-<!-- =====================================
-     BACK TO TOP BUTTON
-====================================== -->
-
-<button type="button"
-    id="backToTop"
-    class="back-to-top"
-    aria-label="Back to top"
-    title="Back to top">
-
-    <i class="bi bi-arrow-up"></i>
-
-</button>
-
-
-<!-- =====================================
-     COMMON JAVASCRIPT FILES
-====================================== -->
+<!-- ======================================================
+     13. COMMON JAVASCRIPT
+======================================================= -->
 
 <!-- Bootstrap JavaScript Bundle -->
 
 <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    defer></script>
 
 
-<!-- Custom Website JavaScript -->
+<?php
 
-<script src="<?= ASSETS_URL ?>js/main.js"></script>
+/* ==========================================================
+   14. PAGE-SPECIFIC JAVASCRIPT
+========================================================== */
+
+$pageScripts = isset($pageScripts)
+    && is_array($pageScripts)
+    ? $pageScripts
+    : [];
+
+$publicScripts = array_unique(
+
+    array_merge(
+
+        [
+            'assets/js/main.js'
+        ],
+
+        $pageScripts
+
+    )
+
+);
+
+?>
+
+
+<?php foreach ($publicScripts as $script): ?>
+
+    <?php if (
+        is_string($script)
+        && is_file(ROOT_PATH . '/' . $script)
+    ): ?>
+
+        <script
+            src="<?= productEscape(
+                        publicAssetUrl($script)
+                    ) ?>"
+            defer></script>
+
+    <?php endif; ?>
+
+<?php endforeach; ?>
 
 
 </body>

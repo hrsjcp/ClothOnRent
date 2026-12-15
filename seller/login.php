@@ -484,6 +484,13 @@ $isLoginLocked =
 // ==========================================
 
 require_once ROOT_PATH . '/includes/header.php';
+?>
+<link rel="stylesheet" href="<?= htmlspecialchars(
+    rtrim(BASE_URL, '/') . '/assets/css/seller-auth.css?v=' .
+    filemtime(ROOT_PATH . '/assets/css/seller-auth.css'),
+    ENT_QUOTES, 'UTF-8'
+) ?>">
+<?php
 require_once ROOT_PATH . '/includes/navbar.php';
 
 ?>

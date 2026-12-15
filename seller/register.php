@@ -9,6 +9,10 @@ $pageTitle = 'Become a Seller';
 $pageDescription = 'Become a seller on Cloth On Rent
 and start earning by selling or renting your clothes.';
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $errors = [];
 $success = false;
 
@@ -386,6 +390,13 @@ if (!empty($_SESSION['seller_registration_success'])) {
 // Include common website layout
 
 require_once ROOT_PATH . '/includes/header.php';
+?>
+<link rel="stylesheet" href="<?= htmlspecialchars(
+    rtrim(BASE_URL, '/') . '/assets/css/seller-auth.css?v=' .
+    filemtime(ROOT_PATH . '/assets/css/seller-auth.css'),
+    ENT_QUOTES, 'UTF-8'
+) ?>">
+<?php
 require_once ROOT_PATH . '/includes/navbar.php';
 
 ?>

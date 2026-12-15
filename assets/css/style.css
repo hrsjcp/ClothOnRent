@@ -1,1708 +1,1626 @@
-/* =========================================
-   COMMON WEBSITE VARIABLES
-========================================= */
+/* ==========================================================
+   CLOTHONRENT
+   File: assets/css/style.css
+========================================================== */
+
+
+/* ==========================================================
+   1. GLOBAL VARIABLES
+========================================================== */
 
 :root {
-    --primary-color: #243d30;
-    --primary-hover: #182b21;
-    --secondary-color: #c49a6c;
-    --text-color: #222222;
-    --muted-color: #777777;
-    --border-color: #e8e8e8;
-    --white-color: #ffffff;
+    --cor-primary: #243d30;
+    --cor-primary-dark: #182b21;
+    --cor-primary-light: #edf3ee;
+
+    --cor-gold: #c49a6c;
+    --cor-gold-light: #d8b58d;
+    --cor-gold-background: #f5eadc;
+
+    --cor-white: #ffffff;
+    --cor-background: #f5f7f5;
+
+    --cor-text: #243d30;
+    --cor-text-secondary: #52675a;
+    --cor-muted: #77847b;
+    --cor-border: #e1e8e2;
+
+    --cor-success: #198754;
+    --cor-danger: #dc3545;
+
+    --cor-font: 'Poppins', sans-serif;
+    --cor-heading-font: 'Playfair Display', serif;
+
+    --cor-radius: 12px;
+    --cor-radius-sm: 6px;
+
+    --cor-shadow: 0 4px 20px rgba(36, 61, 48, 0.08);
+    --cor-shadow-lg: 0 10px 35px rgba(36, 61, 48, 0.15);
+
+    --cor-transition: 0.25s ease;
+}
+
+
+/* ==========================================================
+   2. GLOBAL RESET
+========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
-    color: var(--text-color);
-    background-color: var(--white-color);
+    padding: 0;
+    font-family: var(--cor-font);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--cor-text);
+    background: var(--cor-background);
+    -webkit-font-smoothing: antialiased;
+}
+
+body.cor-public-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cor-public-page>main {
+    flex: 1;
 }
 
 a {
+    color: inherit;
     text-decoration: none;
+    transition: color var(--cor-transition);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--cor-gold-light);
+    color: var(--cor-primary-dark);
+}
+
+:focus-visible {
+    outline: 3px solid var(--cor-gold);
+    outline-offset: 3px;
+}
+
+.cor-header-container,
+.cor-footer-container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.cor-skip-link {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2000;
+    background: var(--cor-primary);
+    color: var(--cor-white);
+    padding: 12px 20px;
+    border-radius: 6px;
 }
 
 
-/* =========================================
-   ANNOUNCEMENT BAR
-========================================= */
+/* ==========================================================
+   3. COMMON BUTTONS
+========================================================== */
 
-.announcement-bar {
-    background-color: var(--primary-color);
-    color: var(--white-color);
-    min-height: 35px;
-    height: auto;
-    padding: 8px 15px;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.3px;
-    line-height: 1.5;
-    display: flex;
+.cor-btn-primary,
+.cor-btn-secondary,
+.cor-btn-gold {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.announcement-bar .container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-.announcement-bar i {
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--cor-radius-sm);
     font-size: 13px;
-    line-height: 1;
+    font-weight: 500;
+    transition: var(--cor-transition);
+}
+
+.cor-btn-primary {
+    background: var(--cor-primary);
+    color: var(--cor-white);
+    border: 1px solid var(--cor-primary);
+}
+
+.cor-btn-primary:hover {
+    background: var(--cor-primary-dark);
+    color: var(--cor-white);
+}
+
+.cor-btn-secondary {
+    background: transparent;
+    color: var(--cor-primary);
+    border: 1px solid var(--cor-primary);
+}
+
+.cor-btn-secondary:hover {
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+}
+
+.cor-btn-gold {
+    background: var(--cor-gold);
+    color: var(--cor-primary-dark);
+    border: 1px solid var(--cor-gold);
+}
+
+.cor-btn-gold:hover {
+    background: var(--cor-gold-light);
+    color: var(--cor-primary-dark);
+}
+
+
+/* ==========================================================
+   4. PUBLIC HEADER
+========================================================== */
+
+.cor-public-header {
+    position: relative;
+    z-index: 1030;
+    background: var(--cor-white);
+}
+
+
+/* ==========================================================
+   5. TOP PROMOTIONAL BANNER
+========================================================== */
+
+.cor-top-banner {
+    background: var(--cor-primary-dark);
+    color: var(--cor-white);
+    padding: 8px 15px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.cor-top-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    text-align: center;
+}
+
+.cor-top-banner-content>i {
+    color: var(--cor-gold-light);
+}
+
+.cor-top-banner-content a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--cor-gold-light);
+    font-weight: 500;
+}
+
+.cor-top-banner-content a:hover {
+    color: var(--cor-white);
+}
+
+
+/* ==========================================================
+   6. MAIN HEADER
+========================================================== */
+
+.main-header {
+    background: var(--cor-white);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--cor-border);
+}
+
+.cor-header-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.cor-brand-wrapper {
     flex-shrink: 0;
 }
 
 
-/* =========================================
-   MAIN HEADER
-========================================= */
-
-.main-header {
-    background-color: var(--white-color);
-    border-bottom: 1px solid var(--border-color);
-}
+/* ==========================================================
+   7. WEBSITE LOGO
+========================================================== */
 
 .website-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--primary-color);
-    letter-spacing: -1px;
-    line-height: 1.2;
-    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cor-primary);
 }
 
 .website-logo:hover {
-    color: var(--primary-color);
+    color: var(--cor-primary);
 }
 
-.website-logo span {
-    color: var(--secondary-color);
+.cor-logo-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cor-primary);
+    color: var(--cor-gold-light);
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.cor-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.cor-logo-name {
+    font-family: var(--cor-heading-font);
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.cor-logo-name>span {
+    color: #987044;
 }
 
 .website-tagline {
-    color: var(--muted-color);
-    font-size: 10px;
-    letter-spacing: 1.5px;
     margin-top: 4px;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--cor-muted);
+}
+
+.cor-logo-image {
+    display: block;
+    width: auto;
+    max-width: 220px;
+    max-height: 60px;
+    object-fit: contain;
 }
 
 
-/* =========================================
-   SEARCH BAR
-========================================= */
+/* ==========================================================
+   8. PRODUCT SEARCH
+========================================================== */
+
+.cor-desktop-search {
+    flex: 1;
+    min-width: 0;
+    max-width: 700px;
+}
+
+.navbar-search-form {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    border: 1px solid var(--cor-border);
+    background: var(--cor-background);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--cor-transition);
+}
+
+.navbar-search-form:focus-within {
+    border-color: var(--cor-primary);
+    box-shadow: 0 0 0 3px rgba(36, 61, 48, 0.07);
+}
 
 .navbar-search-input {
-    height: 45px;
-    border: 1px solid #dddddd;
-    border-right: none;
-    border-radius: 6px 0 0 6px;
-    background-color: #f8f9fa;
-    font-size: 13px;
-    padding-left: 15px;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 16px;
+    font-size: 12px;
+    color: var(--cor-text);
+    border: none;
+    outline: none;
+    background: transparent;
 }
 
-.navbar-search-input:focus {
-    box-shadow: none;
-    border-color: var(--primary-color);
-    background-color: #ffffff;
+.navbar-search-input:focus-visible {
+    outline: none;
+}
+
+.navbar-search-input::placeholder {
+    color: var(--cor-muted);
 }
 
 .navbar-search-btn {
-    background-color: var(--primary-color);
-    color: var(--white-color);
-    border: 1px solid var(--primary-color);
-    padding: 0 18px;
-    border-radius: 0 6px 6px 0;
+    width: 50px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cor-primary);
+    color: var(--cor-white);
+    border: none;
+    font-size: 17px;
+    transition: var(--cor-transition);
 }
 
 .navbar-search-btn:hover {
-    background-color: var(--primary-hover);
-    color: var(--white-color);
+    background: var(--cor-primary-dark);
+}
+
+.cor-mobile-search {
+    display: none;
 }
 
 
-/* =========================================
-   HEADER ACTIONS
-========================================= */
+/* ==========================================================
+   9. HEADER ACTIONS
+========================================================== */
 
 .header-actions {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    gap: 28px;
+    gap: 25px;
+    flex-shrink: 0;
 }
 
 .header-action {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    color: var(--text-color);
-    cursor: pointer;
-    transition: color 0.2s ease;
+    gap: 4px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--cor-primary);
+    min-width: 42px;
 }
 
 .header-action:hover {
-    color: var(--primary-color);
-}
-
-.header-action i {
-    font-size: 23px;
-    line-height: 1.2;
-}
-
-.action-label {
-    font-size: 11px;
-    font-weight: 500;
-    max-width: 90px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.account-button {
-    border: none;
-    background: transparent;
-    padding: 0;
+    color: #987044;
 }
 
 .action-icon-wrapper {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.action-label {
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+    max-width: 95px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .action-count {
     position: absolute;
-    top: -7px;
+    top: -5px;
     right: -10px;
-    background-color: #dc3545;
-    color: #ffffff;
-    font-size: 9px;
-    font-weight: 600;
     min-width: 17px;
     height: 17px;
     padding: 0 4px;
-    border-radius: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 20px;
+    background: var(--cor-gold);
+    color: var(--cor-primary-dark);
+    font-size: 9px;
+    font-weight: 600;
+    border: 1px solid var(--cor-white);
+}
+
+.cor-feature-disabled {
+    opacity: 0.65;
+}
+
+.cor-feature-disabled:hover {
+    color: var(--cor-primary);
 }
 
 
-/* =========================================
-   ACCOUNT DROPDOWN
-========================================= */
+/* ==========================================================
+   10. CUSTOMER ACCOUNT DROPDOWN
+========================================================== */
 
-.account-dropdown {
-    min-width: 245px;
-    padding: 10px 0;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+.cor-account-dropdown {
+    min-width: 270px;
+    max-width: calc(100vw - 24px);
+    padding: 12px;
+    margin-top: 14px !important;
+    border: 1px solid var(--cor-border);
+    border-radius: var(--cor-radius);
+    box-shadow: var(--cor-shadow-lg);
 }
 
-.account-dropdown .dropdown-header {
-    font-size: 12px;
-    color: var(--muted-color);
-    white-space: normal;
+.cor-account-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
 }
 
-.account-dropdown .dropdown-item {
-    font-size: 13px;
-    padding: 10px 18px;
-}
-
-.account-dropdown .dropdown-item i {
-    font-size: 15px;
-}
-
-
-/* =========================================
-   MAIN NAVIGATION
-========================================= */
-
-.main-navbar {
-    background-color: var(--white-color);
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
-    padding: 8px 0;
-}
-
-.main-navbar .navbar-nav {
-    gap: 8px;
-}
-
-.main-navbar .nav-link {
-    color: var(--text-color);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 12px 10px;
-    white-space: nowrap;
-    transition: color 0.2s ease;
-}
-
-.main-navbar .nav-link:hover,
-.main-navbar .nav-link.active {
-    color: var(--primary-color);
-}
-
-.main-navbar .nav-link.active {
+.cor-account-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+    border-radius: 50%;
+    font-size: 16px;
     font-weight: 600;
 }
 
-.main-navbar .dropdown-menu {
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    min-width: 210px;
-    padding: 8px 0;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-}
-
-.main-navbar .dropdown-item {
+.cor-account-heading strong {
+    display: block;
     font-size: 13px;
-    padding: 10px 18px;
+    overflow-wrap: anywhere;
 }
 
-.dropdown-item:hover,
-.dropdown-item:focus {
-    background-color: #f0f5f2;
-    color: var(--primary-color);
+.cor-account-heading small {
+    display: block;
+    font-size: 10px;
+    color: var(--cor-muted);
 }
 
-.dropdown-item:active {
-    background-color: var(--primary-color);
-    color: #ffffff;
+.cor-account-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--cor-text);
 }
 
+.cor-account-dropdown .dropdown-item:hover,
+.cor-account-dropdown .dropdown-item:focus {
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+}
 
-/* =========================================
-   BECOME A SELLER BUTTON
-========================================= */
+.cor-account-dropdown .dropdown-item i {
+    font-size: 15px;
+}
 
-.become-seller-btn {
-    background-color: var(--primary-color);
-    color: var(--white-color);
-    border: 1px solid var(--primary-color);
-    border-radius: 6px;
+.cor-account-dropdown .dropdown-item.disabled {
+    color: var(--cor-muted);
+}
+
+.cor-coming-soon {
+    margin-left: auto;
+    color: var(--cor-muted);
+    font-size: 9px;
+}
+
+.cor-guest-account {
+    padding: 8px;
+}
+
+.cor-guest-account h6 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.cor-guest-account p {
+    color: var(--cor-muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.cor-account-login-btn,
+.cor-account-register-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 14px;
     font-size: 12px;
     font-weight: 500;
-    padding: 10px 16px;
+    border-radius: 6px;
+    transition: var(--cor-transition);
+}
+
+.cor-account-login-btn {
+    background: var(--cor-primary);
+    color: var(--cor-white);
+    border: 1px solid var(--cor-primary);
+}
+
+.cor-account-login-btn:hover {
+    background: var(--cor-primary-dark);
+    color: var(--cor-white);
+}
+
+.cor-account-register-btn {
+    margin-top: 8px;
+    background: var(--cor-white);
+    border: 1px solid var(--cor-primary);
+    color: var(--cor-primary);
+}
+
+.cor-account-register-btn:hover {
+    background: var(--cor-primary-light);
+}
+
+.cor-logout-form {
+    margin: 0;
+}
+
+.cor-account-dropdown .cor-logout-btn {
+    color: var(--cor-danger);
+}
+
+.cor-account-dropdown .cor-logout-btn:hover {
+    background: #fff0f0;
+    color: var(--cor-danger);
+}
+
+
+/* ==========================================================
+   11. DESKTOP NAVIGATION
+========================================================== */
+
+.main-navbar {
+    background: var(--cor-primary);
+    color: var(--cor-white);
+}
+
+.cor-navbar-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.cor-navbar-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+.main-navbar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 15px 13px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cor-white);
     white-space: nowrap;
-    transition: all 0.2s ease;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    transition: var(--cor-transition);
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link:focus,
+.main-navbar .nav-link.active,
+.main-navbar .nav-link.show {
+    color: var(--cor-gold-light);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.main-navbar .dropdown-toggle::after {
+    margin-left: 3px;
+    font-size: 10px;
+}
+
+.cor-category-dropdown {
+    min-width: 220px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 8px;
+    margin-top: 0 !important;
+    border: 1px solid var(--cor-border);
+    border-radius: 0 0 8px 8px;
+    box-shadow: var(--cor-shadow-lg);
+}
+
+.cor-category-dropdown .dropdown-item {
+    padding: 10px 12px;
+    font-size: 12px;
+    border-radius: 5px;
+    color: var(--cor-text-secondary);
+    white-space: normal;
+}
+
+.cor-category-dropdown .dropdown-item:hover,
+.cor-category-dropdown .dropdown-item.active {
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+}
+
+.cor-category-dropdown .cor-view-category {
+    color: var(--cor-primary);
+    font-weight: 600;
+}
+
+.cor-view-category i {
+    margin-right: 6px;
+}
+
+
+/* ==========================================================
+   12. BECOME A SELLER BUTTON
+========================================================== */
+
+.become-seller-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    background: var(--cor-gold);
+    color: var(--cor-primary-dark);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--cor-transition);
 }
 
 .become-seller-btn:hover {
-    background-color: var(--primary-hover);
-    color: var(--white-color);
-    border-color: var(--primary-hover);
+    background: var(--cor-gold-light);
+    color: var(--cor-primary-dark);
 }
 
 
-/* =========================================
-   MOBILE MENU
-========================================= */
+/* ==========================================================
+   13. MOBILE NAVIGATION
+========================================================== */
 
-.navbar-toggler {
+.cor-mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    color: var(--cor-primary);
     border: none;
-    padding: 5px;
-    color: var(--primary-color);
+    font-size: 28px;
+}
+
+.cor-mobile-offcanvas {
+    --bs-offcanvas-width: 340px;
+    max-width: 90vw;
+    color: var(--cor-primary);
+    background: var(--cor-white);
+}
+
+.cor-mobile-offcanvas .offcanvas-header {
+    background: var(--cor-primary);
+    color: var(--cor-white);
+    padding: 22px;
+}
+
+.cor-mobile-offcanvas .offcanvas-title {
+    font-family: var(--cor-heading-font);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.cor-mobile-offcanvas .offcanvas-header small {
+    color: var(--cor-gold-light);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.cor-mobile-offcanvas .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.cor-mobile-offcanvas .offcanvas-body {
+    padding: 18px;
+}
+
+.cor-mobile-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    background: var(--cor-primary-light);
+    border-radius: 10px;
+}
+
+.cor-mobile-account strong {
+    display: block;
+    font-size: 13px;
+}
+
+.cor-mobile-account a {
+    font-size: 11px;
+}
+
+.cor-mobile-guest {
+    width: 100%;
+}
+
+.cor-mobile-guest h6 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.cor-mobile-account-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.cor-mobile-account-actions .cor-account-register-btn {
+    margin-top: 0;
+}
+
+.cor-mobile-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.cor-mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 8px;
+    border-bottom: 1px solid var(--cor-border);
+    font-size: 13px;
+    color: var(--cor-primary);
+}
+
+.cor-mobile-nav-link i {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.cor-mobile-nav-link:hover {
+    background: var(--cor-primary-light);
+}
+
+.cor-mobile-section-label {
+    margin-top: 24px;
+    margin-bottom: 8px;
+    padding-left: 8px;
+    color: var(--cor-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.cor-mobile-category-accordion {
+    --bs-accordion-border-color: var(--cor-border);
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-active-bg: var(--cor-primary-light);
+    --bs-accordion-active-color: var(--cor-primary);
+}
+
+.cor-mobile-category-accordion .accordion-item {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+}
+
+.cor-mobile-category-accordion .accordion-button {
+    display: flex;
+    gap: 12px;
+    padding: 14px 8px;
+    font-size: 13px;
+    color: var(--cor-primary);
+}
+
+.cor-mobile-category-accordion .accordion-button i {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.cor-mobile-category-accordion .accordion-body {
+    padding: 8px 10px 8px 35px;
+}
+
+.cor-mobile-subcategory-link {
+    display: block;
+    padding: 9px 0;
+    font-size: 12px;
+    color: var(--cor-text-secondary);
+}
+
+.cor-mobile-subcategory-link:hover {
+    color: var(--cor-primary);
+}
+
+.cor-mobile-logout-form {
+    margin-top: 25px;
+}
+
+.cor-mobile-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #f1c8c8;
+    border-radius: 6px;
+    background: #fff5f5;
+    color: var(--cor-danger);
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   14. FOOTER BENEFITS
+========================================================== */
+
+.cor-footer {
+    margin-top: auto;
+}
+
+.cor-footer-benefits {
+    background: var(--cor-primary-light);
+    padding: 30px 0;
+    border-top: 1px solid var(--cor-border);
+}
+
+.cor-footer-benefit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    height: 100%;
+}
+
+.cor-footer-benefit>i {
+    flex-shrink: 0;
+    font-size: 30px;
+    color: var(--cor-primary);
+}
+
+.cor-footer-benefit strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cor-primary);
+}
+
+.cor-footer-benefit small {
+    display: block;
+    margin-top: 3px;
+    color: var(--cor-text-secondary);
+    font-size: 10px;
+}
+
+
+/* ==========================================================
+   15. MAIN FOOTER
+========================================================== */
+
+.cor-footer-main {
+    background: var(--cor-primary);
+    color: #d5dfd8;
+    padding: 55px 0 45px;
+}
+
+.cor-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--cor-heading-font);
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--cor-white);
+}
+
+.cor-footer-logo:hover {
+    color: var(--cor-white);
+}
+
+.cor-footer-logo>i,
+.cor-footer-logo>span>span {
+    color: var(--cor-gold-light);
+}
+
+.cor-footer-tagline {
+    margin-top: 5px;
+    color: var(--cor-gold-light);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.cor-footer-description {
+    max-width: 340px;
+    margin: 20px 0;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #c3d1c7;
+}
+
+.cor-footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.cor-footer-contact a,
+.cor-footer-contact>div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d5dfd8;
+    overflow-wrap: anywhere;
+}
+
+.cor-footer-contact i {
+    color: var(--cor-gold-light);
+}
+
+.cor-footer-contact a:hover {
+    color: var(--cor-gold-light);
+}
+
+
+/* ==========================================================
+   16. SOCIAL MEDIA LINKS
+========================================================== */
+
+.cor-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.cor-footer-social:empty {
+    display: none;
+}
+
+.cor-footer-social a {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    color: var(--cor-white);
+    font-size: 15px;
+    transition: var(--cor-transition);
+}
+
+.cor-footer-social a:hover {
+    background: var(--cor-gold);
+    color: var(--cor-primary-dark);
+    border-color: var(--cor-gold);
+}
+
+
+/* ==========================================================
+   17. FOOTER NAVIGATION COLUMNS
+========================================================== */
+
+.cor-footer-column h3 {
+    position: relative;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    color: var(--cor-white);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-.navbar-toggler i {
-    font-size: 25px;
-    vertical-align: middle;
+.cor-footer-column h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--cor-gold);
 }
 
-.navbar-toggler:focus {
-    box-shadow: none;
+.cor-footer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cor-footer-links li {
+    margin-bottom: 13px;
+}
+
+.cor-footer-links a {
+    display: inline-block;
+    color: #c3d1c7;
+    font-size: 12px;
+    transition: var(--cor-transition);
+}
+
+.cor-footer-links a:hover {
+    color: var(--cor-gold-light);
+    transform: translateX(3px);
+}
+
+.cor-footer-disabled-link {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    color: #b0c0b5;
+    font-size: 12px;
+    cursor: default;
+}
+
+.cor-footer-disabled-link small {
+    color: var(--cor-gold-light);
+    font-size: 8px;
 }
 
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* ==========================================================
+   18. FOOTER SELLER PROMOTION
+========================================================== */
 
-@media (max-width: 1199px) {
+.cor-footer-seller-strip {
+    background: #20362a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 25px 0;
+}
 
-    .main-navbar .navbar-nav {
-        gap: 0;
-    }
+.cor-footer-seller-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cor-footer-seller-text {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cor-footer-seller-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(196, 154, 108, 0.12);
+    color: var(--cor-gold-light);
+    border-radius: 10px;
+    font-size: 24px;
+}
+
+.cor-footer-seller-text h4 {
+    color: var(--cor-white);
+    font-family: var(--cor-heading-font);
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.cor-footer-seller-text p {
+    color: #c3d1c7;
+    font-size: 12px;
+    margin: 0;
+}
+
+.cor-footer-seller-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 22px;
+    flex-shrink: 0;
+    background: var(--cor-gold);
+    color: var(--cor-primary-dark);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--cor-transition);
+}
+
+.cor-footer-seller-btn:hover {
+    background: var(--cor-gold-light);
+    color: var(--cor-primary-dark);
+}
+
+
+/* ==========================================================
+   19. FOOTER POLICY LINKS
+========================================================== */
+
+.cor-footer-policy-section {
+    background: var(--cor-primary-dark);
+    padding: 20px 0;
+}
+
+.cor-footer-policy-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+}
+
+.cor-footer-policy-links a,
+.cor-footer-policy-links>span {
+    color: #b8c8bd;
+    font-size: 11px;
+}
+
+.cor-footer-policy-links a:hover {
+    color: var(--cor-gold-light);
+}
+
+
+/* ==========================================================
+   20. COPYRIGHT SECTION
+========================================================== */
+
+.cor-footer-bottom {
+    background: var(--cor-primary-dark);
+    padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cor-footer-bottom-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: #b8c8bd;
+    font-size: 11px;
+}
+
+.cor-footer-bottom-layout p {
+    margin: 0;
+}
+
+.cor-footer-made-in {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cor-footer-made-in i {
+    color: var(--cor-gold);
+}
+
+
+/* ==========================================================
+   21. BACK TO TOP BUTTON
+========================================================== */
+
+.cor-back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1020;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    background: var(--cor-primary);
+    color: var(--cor-white);
+    font-size: 19px;
+    box-shadow: var(--cor-shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: var(--cor-transition);
+}
+
+.cor-back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.cor-back-to-top:hover {
+    background: var(--cor-gold);
+    color: var(--cor-primary-dark);
+}
+
+
+/* ==========================================================
+   22. RESPONSIVE - LARGE DESKTOP
+========================================================== */
+
+@media (min-width: 1600px) {
 
     .main-navbar .nav-link {
-        font-size: 12px;
-        padding: 10px 7px;
+        padding-left: 18px;
+        padding-right: 18px;
+        font-size: 13px;
     }
 
-    .header-actions {
-        gap: 20px;
+    .cor-header-layout {
+        gap: 50px;
     }
 
 }
 
-@media (max-width: 991px) {
 
-    .website-logo {
-        font-size: 26px;
-    }
+/* ==========================================================
+   23. RESPONSIVE - SMALL DESKTOP
+========================================================== */
 
-    .header-actions {
-        gap: 20px;
-    }
+@media (max-width: 1399px) {
 
-    .main-navbar .navbar-collapse {
-        padding-top: 10px;
-    }
-
-    .main-navbar .nav-link {
-        padding: 12px 5px;
-        border-bottom: 1px solid #f2f2f2;
-    }
-
-    .main-navbar .dropdown-menu {
-        box-shadow: none;
-        border: none;
-        background-color: #f8f9fa;
-    }
-
-    .main-navbar .dropdown-item {
+    .cor-header-container,
+    .cor-footer-container {
         padding-left: 25px;
+        padding-right: 25px;
     }
 
-}
-
-@media (max-width: 575px) {
-
-    .announcement-bar {
-        min-height: 32px;
-        font-size: 10px;
-        padding: 7px 10px;
-        line-height: 1.5;
+    .cor-header-layout {
+        gap: 22px;
     }
 
-    .announcement-bar i {
+    .main-navbar .nav-link {
+        padding-left: 9px;
+        padding-right: 9px;
         font-size: 11px;
     }
 
-    .website-logo {
+    .header-actions {
+        gap: 20px;
+    }
+
+    .become-seller-btn {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+
+    .cor-logo-name {
+        font-size: 24px;
+    }
+
+    .cor-logo-icon {
+        width: 42px;
+        height: 42px;
         font-size: 22px;
     }
 
-    .website-tagline {
-        font-size: 8px;
-        letter-spacing: 0.5px;
+    .cor-header-layout {
+        gap: 20px;
     }
 
     .header-actions {
         gap: 15px;
     }
 
-    .header-action i {
+    .main-navbar .nav-link {
+        padding: 13px 8px;
+        font-size: 10px;
+    }
+
+}
+
+
+/* ==========================================================
+   24. RESPONSIVE - TABLET
+========================================================== */
+
+@media (max-width: 991px) {
+
+    .cor-header-container,
+    .cor-footer-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .main-header {
+        padding: 15px 0;
+    }
+
+    .cor-header-layout {
+        gap: 15px;
+    }
+
+    .cor-desktop-search {
+        display: none;
+    }
+
+    .cor-mobile-search {
+        display: block;
+        margin-top: 15px;
+    }
+
+    .header-actions {
+        gap: 20px;
+    }
+
+    .cor-footer-benefit {
+        justify-content: flex-start;
+        padding: 8px;
+    }
+
+    .cor-footer-main {
+        padding: 35px 0;
+    }
+
+    .cor-footer-brand {
+        margin-bottom: 15px;
+    }
+
+    .cor-footer-description {
+        max-width: 100%;
+    }
+
+}
+
+
+/* ==========================================================
+   25. RESPONSIVE - MOBILE
+========================================================== */
+
+@media (max-width: 575px) {
+
+    .cor-header-container,
+    .cor-footer-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .cor-top-banner {
+        padding: 7px 5px;
+        font-size: 9px;
+    }
+
+    .cor-top-banner-content {
+        gap: 4px 6px;
+    }
+
+    .main-header {
+        padding: 12px 0;
+    }
+
+    .cor-header-layout {
+        gap: 10px;
+    }
+
+    .website-logo {
+        gap: 6px;
+    }
+
+    .cor-logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 19px;
+        border-radius: 8px;
+    }
+
+    .cor-logo-name {
+        font-size: 21px;
+        letter-spacing: -0.8px;
+    }
+
+    .website-tagline {
+        font-size: 6px;
+        letter-spacing: 1.2px;
+    }
+
+    .cor-logo-image {
+        max-width: 150px;
+        max-height: 42px;
+    }
+
+    .header-actions {
+        gap: 13px;
+    }
+
+    .header-action {
+        min-width: 20px;
+    }
+
+    .action-icon-wrapper {
         font-size: 21px;
     }
 
     .action-label {
-        font-size: 9px;
-        max-width: 45px;
+        display: none;
+    }
+
+    .action-count {
+        top: -5px;
+        right: -7px;
+        min-width: 14px;
+        height: 14px;
+        font-size: 8px;
+    }
+
+    .cor-mobile-menu-btn {
+        font-size: 25px;
+    }
+
+    .cor-mobile-search {
+        margin-top: 12px;
+    }
+
+    .navbar-search-form {
+        min-height: 41px;
     }
 
     .navbar-search-input {
-        height: 40px;
-        font-size: 12px;
-    }
-
-    .become-seller-btn {
         font-size: 11px;
-        padding: 8px 12px;
+        padding: 10px 12px;
     }
 
-    .account-dropdown {
-        min-width: 220px;
+    .navbar-search-btn {
+        width: 43px;
+        font-size: 15px;
     }
 
-}
-
-/* =========================================
-   FOOTER SERVICE FEATURES
-========================================= */
-
-.footer-features {
-    background-color: #f5f7f5;
-    border-top: 1px solid #e8e8e8;
-    padding: 35px 0;
-}
-
-.footer-feature-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-}
-
-.footer-feature-icon {
-    color: var(--primary-color);
-    font-size: 32px;
-    line-height: 1;
-}
-
-.footer-feature-content h6 {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--primary-color);
-    margin-bottom: 5px;
-}
-
-.footer-feature-content p {
-    font-size: 11px;
-    color: var(--muted-color);
-    margin-bottom: 0;
-}
-
-
-/* =========================================
-   MAIN FOOTER
-========================================= */
-
-.main-footer {
-    background-color: #182b21;
-    color: #bac6bf;
-    padding-top: 55px;
-}
-
-.footer-top {
-    padding-bottom: 35px;
-}
-
-
-/* =========================================
-   FOOTER LOGO
-========================================= */
-
-.footer-logo {
-    display: inline-block;
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: -1px;
-    line-height: 1.2;
-}
-
-.footer-logo:hover {
-    color: #ffffff;
-}
-
-.footer-logo span {
-    color: var(--secondary-color);
-}
-
-.footer-tagline {
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: var(--secondary-color);
-    margin-top: 6px;
-    margin-bottom: 20px;
-}
-
-.footer-description {
-    font-size: 13px;
-    line-height: 1.9;
-    color: #bac6bf;
-    max-width: 340px;
-    margin-bottom: 25px;
-}
-
-
-/* =========================================
-   SOCIAL MEDIA
-========================================= */
-
-.footer-social-title {
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 15px;
-}
-
-.footer-social-links {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.footer-social-links a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid #526458;
-    border-radius: 50%;
-    color: #ffffff;
-    font-size: 15px;
-    transition: all 0.25s ease;
-}
-
-.footer-social-links a:hover {
-    background-color: var(--secondary-color);
-    border-color: var(--secondary-color);
-    color: #182b21;
-    transform: translateY(-3px);
-}
-
-
-/* =========================================
-   FOOTER HEADINGS
-========================================= */
-
-.footer-heading {
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 24px;
-    position: relative;
-    padding-bottom: 12px;
-}
-
-.footer-heading::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 35px;
-    height: 2px;
-    background-color: var(--secondary-color);
-}
-
-
-/* =========================================
-   FOOTER LINKS
-========================================= */
-
-.footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.footer-links li {
-    margin-bottom: 13px;
-}
-
-.footer-links a {
-    color: #bac6bf;
-    font-size: 13px;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    display: inline-block;
-}
-
-.footer-links a:hover {
-    color: var(--secondary-color);
-    transform: translateX(4px);
-}
-
-
-/* =========================================
-   SELLER BUTTON
-========================================= */
-
-.footer-seller-btn {
-    background-color: var(--secondary-color);
-    color: #182b21;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 11px 17px;
-    border: none;
-    border-radius: 5px;
-    margin-top: 8px;
-    transition: all 0.2s ease;
-}
-
-.footer-seller-btn:hover {
-    background-color: #d9b68e;
-    color: #182b21;
-}
-
-
-/* =========================================
-   CONTACT INFORMATION
-========================================= */
-
-.footer-contact {
-    margin-top: 25px;
-}
-
-.footer-contact h6 {
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 15px;
-}
-
-.footer-contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-size: 12px;
-    color: #bac6bf;
-}
-
-.footer-contact-item i {
-    color: var(--secondary-color);
-    font-size: 15px;
-}
-
-.footer-contact-item a {
-    color: #bac6bf;
-}
-
-.footer-contact-item a:hover {
-    color: var(--secondary-color);
-}
-
-
-/* =========================================
-   PAYMENT METHODS
-========================================= */
-
-.footer-payment-section {
-    border-top: 1px solid #405448;
-    border-bottom: 1px solid #405448;
-    padding: 20px 0;
-}
-
-.footer-payment-title {
-    color: #d3ddd6;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.footer-payment-title i {
-    color: var(--secondary-color);
-    font-size: 18px;
-    vertical-align: middle;
-}
-
-.footer-payment-methods {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.payment-method {
-    background-color: #ffffff;
-    border-radius: 4px;
-    padding: 5px 10px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #333333;
-    white-space: nowrap;
-}
-
-.payment-method.visa {
-    color: #1a1f71;
-    font-style: italic;
-}
-
-.payment-method.mastercard {
-    color: #d54b25;
-}
-
-.payment-method.rupay {
-    color: #234c8a;
-}
-
-.payment-method.upi {
-    color: #248b45;
-    font-style: italic;
-}
-
-.payment-method.netbanking {
-    color: #333333;
-}
-
-
-/* =========================================
-   COPYRIGHT SECTION
-========================================= */
-
-.footer-bottom {
-    padding: 22px 0;
-}
-
-.footer-copyright {
-    font-size: 12px;
-    color: #bac6bf;
-    margin-bottom: 0;
-}
-
-.footer-policy-links {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.footer-policy-links a {
-    font-size: 11px;
-    color: #bac6bf;
-    transition: color 0.2s ease;
-}
-
-.footer-policy-links a:hover {
-    color: var(--secondary-color);
-}
-
-.footer-policy-links span {
-    font-size: 11px;
-    color: #526458;
-}
-
-
-/* =========================================
-   BACK TO TOP BUTTON
-========================================= */
-
-.back-to-top {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    width: 43px;
-    height: 43px;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--primary-color);
-    color: #ffffff;
-    font-size: 19px;
-    cursor: pointer;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-}
-
-.back-to-top.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.back-to-top:hover {
-    background-color: var(--secondary-color);
-    color: #182b21;
-}
-
-
-/* =========================================
-   FOOTER RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 991px) {
-
-    .main-footer {
-        padding-top: 40px;
+    .cor-footer-benefits {
+        padding: 20px 0;
     }
 
-    .footer-copyright {
-        text-align: center;
+    .cor-footer-benefit {
+        gap: 8px;
+        padding: 4px 0;
     }
 
-    .footer-policy-links {
-        justify-content: center;
+    .cor-footer-benefit>i {
+        font-size: 23px;
     }
 
-    .footer-feature-item {
-        justify-content: flex-start;
+    .cor-footer-benefit strong {
+        font-size: 10px;
     }
 
-}
-
-@media (max-width: 767px) {
-
-    .footer-features {
-        padding: 25px 0;
+    .cor-footer-benefit small {
+        font-size: 9px;
     }
 
-    .footer-feature-item {
+    .cor-footer-column h3 {
+        font-size: 13px;
+        margin-bottom: 17px;
+    }
+
+    .cor-footer-links a,
+    .cor-footer-disabled-link {
+        font-size: 11px;
+    }
+
+    .cor-footer-seller-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .cor-footer-seller-text {
         gap: 10px;
     }
 
-    .footer-feature-icon {
-        font-size: 26px;
+    .cor-footer-seller-text h4 {
+        font-size: 19px;
     }
 
-    .footer-feature-content h6 {
-        font-size: 12px;
+    .cor-footer-seller-text p {
+        font-size: 11px;
     }
 
-    .footer-feature-content p {
-        font-size: 10px;
+    .cor-footer-seller-btn {
+        align-self: flex-start;
     }
 
-    .footer-payment-title {
-        text-align: center;
+    .cor-footer-policy-links {
+        gap: 10px 15px;
     }
 
-    .footer-payment-methods {
-        justify-content: center;
-    }
-
-    .footer-heading {
-        font-size: 14px;
-        margin-bottom: 18px;
-    }
-
-    .footer-links a {
-        font-size: 12px;
-    }
-
-}
-
-@media (max-width: 575px) {
-
-    .footer-logo {
-        font-size: 28px;
-    }
-
-    .footer-description {
-        font-size: 12px;
-    }
-
-    .footer-feature-item {
+    .cor-footer-bottom-layout {
         flex-direction: column;
         text-align: center;
-    }
-
-    .footer-feature-icon {
-        font-size: 30px;
-    }
-
-    .footer-policy-links {
         gap: 8px;
-    }
-
-    .footer-policy-links a {
         font-size: 10px;
     }
 
-    .back-to-top {
-        right: 15px;
-        bottom: 15px;
+    .cor-back-to-top {
         width: 38px;
         height: 38px;
+        right: 15px;
+        bottom: 15px;
         font-size: 16px;
     }
 
 }
 
-/* =========================================
-   TOP ANNOUNCEMENT BANNER
-========================================= */
+@media (max-width: 359px) {
 
-.cor-top-banner {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    width: 100%;
-    min-height: 36px;
-    height: auto;
-
-    margin: 0;
-    padding: 8px 15px;
-
-    background-color: #243d30;
-    color: #ffffff;
-
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 20px;
-
-    box-sizing: border-box;
-    overflow: visible;
-}
-
-.cor-top-banner-text {
-    display: block;
-    position: static;
-    margin: 0;
-    padding: 0;
-    line-height: 20px;
-    text-align: center;
-    color: #ffffff;
-}
-
-.cor-top-banner-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin: 0;
-    padding: 0;
-    font-size: 13px;
-    line-height: 1;
-}
-
-.cor-top-banner-icon i {
-    line-height: 1;
-}
-
-/* Mobile Responsive */
-
-@media (max-width: 575px) {
-
-    .cor-top-banner {
-        min-height: 34px;
-        font-size: 10px;
-        padding: 7px 10px;
-        gap: 5px;
-    }
-
-    .cor-top-banner-text {
-        line-height: 16px;
-    }
-
-}
-
-/* =========================================
-   SELLER REGISTRATION PAGE
-========================================= */
-
-.seller-register-page {
-    background-color: #f5f7f5;
-    min-height: 75vh;
-}
-
-.seller-register-card {
-    max-width: 1100px;
-    margin: 0 auto;
-    background-color: #ffffff;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid #e5e9e6;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-}
-
-
-/* =========================================
-   SELLER INFORMATION PANEL
-========================================= */
-
-.seller-info-panel {
-    height: 100%;
-    background: linear-gradient(145deg,
-            #243d30,
-            #14271c);
-    color: #ffffff;
-    padding: 50px 35px;
-    display: flex;
-    flex-direction: column;
-}
-
-.seller-info-label {
-    color: #c49a6c;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
-.seller-info-panel h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 20px;
-}
-
-.seller-info-description {
-    font-size: 14px;
-    line-height: 1.9;
-    color: #c7d5cc;
-    margin-bottom: 35px;
-}
-
-
-/* =========================================
-   SELLER BENEFITS
-========================================= */
-
-.seller-benefits {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-
-.seller-benefit-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.seller-benefit-icon {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.09);
-    color: #d8b58d;
-    font-size: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.seller-benefit-item h5 {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 5px;
-    color: #ffffff;
-}
-
-.seller-benefit-item p {
-    font-size: 12px;
-    line-height: 1.6;
-    color: #baccc0;
-    margin: 0;
-}
-
-.seller-info-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    padding-top: 25px;
-    margin-top: auto;
-    font-size: 12px;
-    color: #d8b58d;
-    letter-spacing: 0.3px;
-}
-
-.seller-info-bottom i {
-    margin-right: 5px;
-}
-
-
-/* =========================================
-   REGISTRATION FORM PANEL
-========================================= */
-
-.seller-form-panel {
-    padding: 40px;
-    height: 100%;
-}
-
-.seller-form-heading {
-    margin-bottom: 28px;
-}
-
-.seller-form-heading h2 {
-    font-size: 27px;
-    font-weight: 600;
-    color: var(--primary-color);
-    margin-bottom: 8px;
-}
-
-.seller-form-heading p {
-    font-size: 13px;
-    color: #777777;
-    margin-bottom: 0;
-}
-
-.seller-form-label {
-    display: block;
-    font-size: 12px;
-    font-weight: 500;
-    color: #333333;
-    margin-bottom: 7px;
-}
-
-.seller-form-label span {
-    color: #dc3545;
-}
-
-.seller-form-panel .form-control,
-.seller-form-panel .form-select {
-    min-height: 44px;
-    font-size: 12px;
-    border: 1px solid #dddddd;
-    border-radius: 6px;
-    padding: 10px 12px;
-    background-color: #ffffff;
-}
-
-.seller-form-panel .form-control:focus,
-.seller-form-panel .form-select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(36, 61, 48, 0.08);
-}
-
-.seller-form-panel .input-group-text {
-    background-color: #f5f7f5;
-    color: var(--primary-color);
-    font-size: 14px;
-    border-color: #dddddd;
-}
-
-.seller-form-panel .input-group .form-control {
-    border-radius: 0 6px 6px 0;
-}
-
-.seller-form-panel .input-group>.form-control:first-child {
-    border-radius: 6px 0 0 6px;
-}
-
-.seller-form-panel .alert {
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-
-/* =========================================
-   PASSWORD FIELD
-========================================= */
-
-.password-toggle {
-    background-color: #f5f7f5;
-    color: #555555;
-    border: 1px solid #dddddd;
-    border-left: none;
-    font-size: 15px;
-    padding: 0 13px;
-}
-
-.password-toggle:hover {
-    background-color: #e9eee9;
-    color: var(--primary-color);
-    border-color: #dddddd;
-}
-
-.seller-password-hint {
-    display: block;
-    font-size: 10px;
-    color: #888888;
-    margin-top: 5px;
-}
-
-
-/* =========================================
-   TERMS AND CONDITIONS
-========================================= */
-
-.seller-terms {
-    margin-top: 5px;
-}
-
-.seller-terms .form-check-input {
-    cursor: pointer;
-}
-
-.seller-terms .form-check-input:checked {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-}
-
-.seller-terms .form-check-input:focus {
-    box-shadow: 0 0 0 3px rgba(36, 61, 48, 0.1);
-}
-
-.seller-terms .form-check-label {
-    font-size: 12px;
-    color: #666666;
-    line-height: 1.7;
-}
-
-.seller-terms a {
-    color: var(--primary-color);
-    font-weight: 500;
-    text-decoration: underline;
-}
-
-
-/* =========================================
-   REGISTRATION BUTTON
-========================================= */
-
-.seller-register-btn {
-    display: inline-block;
-    background-color: var(--primary-color);
-    color: #ffffff;
-    border: 1px solid var(--primary-color);
-    border-radius: 6px;
-    padding: 13px 20px;
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.seller-register-btn:hover {
-    background-color: var(--primary-hover);
-    border-color: var(--primary-hover);
-    color: #ffffff;
-}
-
-.seller-login-link {
-    text-align: center;
-    font-size: 12px;
-    color: #777777;
-    border-top: 1px solid #eeeeee;
-    margin-top: 25px;
-    padding-top: 22px;
-}
-
-.seller-login-link a {
-    color: var(--primary-color);
-    font-weight: 600;
-    margin-left: 3px;
-}
-
-
-/* =========================================
-   REGISTRATION SUCCESS
-========================================= */
-
-.seller-success-panel {
-    min-height: 450px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 25px 10px;
-}
-
-.seller-success-icon {
-    width: 85px;
-    height: 85px;
-    border-radius: 50%;
-    background-color: #e4f3e9;
-    color: var(--primary-color);
-    font-size: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 25px;
-}
-
-.seller-success-panel h2 {
-    color: var(--primary-color);
-    font-size: 26px;
-    font-weight: 600;
-    margin-bottom: 15px;
-}
-
-.seller-success-panel p {
-    font-size: 14px;
-    color: #777777;
-    line-height: 1.8;
-    max-width: 400px;
-    margin-bottom: 25px;
-}
-
-.seller-back-home {
-    color: var(--primary-color);
-    font-size: 12px;
-    margin-top: 20px;
-}
-
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 991px) {
-
-    .seller-info-panel {
-        padding: 35px 30px;
-    }
-
-    .seller-info-panel h1 {
-        font-size: 32px;
-    }
-
-    .seller-benefits {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-    }
-
-    .seller-info-bottom {
-        margin-top: 25px;
-    }
-
-    .seller-form-panel {
-        padding: 30px;
-    }
-
-}
-
-@media (max-width: 575px) {
-
-    .seller-register-page>.container {
-        padding-top: 20px !important;
-        padding-bottom: 20px !important;
-    }
-
-    .seller-register-card {
-        border-radius: 10px;
-    }
-
-    .seller-info-panel {
-        padding: 25px 20px;
-    }
-
-    .seller-info-panel h1 {
-        font-size: 28px;
-    }
-
-    .seller-info-description {
-        font-size: 12px;
-        margin-bottom: 25px;
-    }
-
-    .seller-benefits {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .seller-benefit-icon {
-        width: 40px;
-        height: 40px;
+    .cor-logo-name {
         font-size: 18px;
     }
 
-    .seller-form-panel {
-        padding: 25px 20px;
+    .cor-logo-icon {
+        display: none;
     }
 
-    .seller-form-heading h2 {
-        font-size: 22px;
+    .cor-logo-image {
+        max-width: 110px;
     }
 
-    .seller-form-panel .form-control,
-    .seller-form-panel .form-select {
-        font-size: 13px;
-    }
-
-}
-
-/* =========================================
-   SELLER LOGIN PAGE
-========================================= */
-
-.seller-login-page {
-    background-color: #f5f7f5;
-    min-height: 75vh;
-}
-
-.seller-login-card {
-    max-width: 1000px;
-    margin: 0 auto;
-    background-color: #ffffff;
-    border: 1px solid #e5e9e6;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
-}
-
-.seller-login-card .seller-info-panel {
-    padding: 45px 35px;
-}
-
-.seller-login-card .seller-info-bottom {
-    margin-top: auto;
-}
-
-.seller-login-panel {
-    padding: 45px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-
-/* =========================================
-   LOGIN HEADING
-========================================= */
-
-.seller-login-heading {
-    margin-bottom: 30px;
-}
-
-.seller-login-icon {
-    width: 58px;
-    height: 58px;
-    border-radius: 12px;
-    background-color: #edf2ee;
-    color: var(--primary-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 27px;
-    margin-bottom: 20px;
-}
-
-.seller-login-heading h2 {
-    color: var(--primary-color);
-    font-size: 30px;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.seller-login-heading p {
-    color: #777777;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 0;
-}
-
-
-/* =========================================
-   LOGIN INPUT FIELDS
-========================================= */
-
-.seller-login-panel .form-control {
-    min-height: 48px;
-    font-size: 13px;
-}
-
-.seller-login-panel .input-group-text {
-    padding: 0 15px;
-}
-
-.seller-login-panel .input-group>.form-control:not(:last-child) {
-    border-radius: 0;
-}
-
-.seller-login-panel .seller-form-label {
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-
-/* =========================================
-   LOGIN OPTIONS
-========================================= */
-
-.seller-login-options {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    margin-top: 5px;
-    margin-bottom: 25px;
-}
-
-.seller-forgot-password {
-    color: var(--primary-color);
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.seller-forgot-password:hover {
-    color: #a77b4e;
-    text-decoration: underline;
-}
-
-
-/* =========================================
-   LOGIN BUTTON
-========================================= */
-
-.seller-login-panel .seller-register-btn {
-    min-height: 48px;
-    font-size: 13px;
-}
-
-.seller-login-panel .seller-register-btn:hover {
-    background-color: #182b21;
-    border-color: #182b21;
-    color: #ffffff;
-}
-
-.seller-login-panel .seller-register-btn:disabled {
-    background-color: #829187;
-    border-color: #829187;
-    color: #ffffff;
-    cursor: not-allowed;
-}
-
-
-/* =========================================
-   LOGIN DIVIDER
-========================================= */
-
-.seller-login-divider {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin: 28px 0 20px;
-}
-
-.seller-login-divider::before,
-.seller-login-divider::after {
-    content: '';
-    height: 1px;
-    background-color: #e5e5e5;
-    flex: 1;
-}
-
-.seller-login-divider span {
-    color: #888888;
-    font-size: 11px;
-    white-space: nowrap;
-}
-
-
-/* =========================================
-   CREATE ACCOUNT BUTTON
-========================================= */
-
-.seller-create-account-btn {
-    border: 1px solid var(--primary-color);
-    color: var(--primary-color);
-    background-color: transparent;
-    border-radius: 6px;
-    padding: 13px 15px;
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.seller-create-account-btn:hover {
-    background-color: #edf2ee;
-    color: var(--primary-color);
-    border-color: var(--primary-color);
-}
-
-
-/* =========================================
-   BACK TO HOMEPAGE
-========================================= */
-
-.seller-login-home {
-    text-align: center;
-    margin-top: 22px;
-}
-
-.seller-login-home a {
-    color: #777777;
-    font-size: 12px;
-    text-decoration: none;
-}
-
-.seller-login-home a:hover {
-    color: var(--primary-color);
-}
-
-
-/* =========================================
-   SECURE LOGIN MESSAGE
-========================================= */
-
-.seller-secure-login {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border-top: 1px solid #eeeeee;
-    padding-top: 20px;
-    margin-top: 25px;
-    color: #888888;
-    font-size: 10px;
-    text-align: center;
-}
-
-.seller-secure-login i {
-    color: var(--primary-color);
-    font-size: 15px;
-    flex-shrink: 0;
-}
-
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 991px) {
-
-    .seller-login-card {
-        max-width: 700px;
-    }
-
-    .seller-login-card .seller-info-panel {
-        padding: 35px 30px;
-    }
-
-    .seller-login-card .seller-info-bottom {
-        margin-top: 30px;
-    }
-
-    .seller-login-panel {
-        padding: 35px;
-    }
-
-}
-
-@media (max-width: 575px) {
-
-    .seller-login-page>.container {
-        padding-top: 20px !important;
-        padding-bottom: 20px !important;
-    }
-
-    .seller-login-card {
-        border-radius: 10px;
-    }
-
-    .seller-login-card .seller-info-panel {
-        padding: 25px 20px;
-    }
-
-    .seller-login-panel {
-        padding: 25px 20px;
-    }
-
-    .seller-login-heading h2 {
-        font-size: 25px;
-    }
-
-    .seller-login-heading p {
-        font-size: 12px;
-    }
-
-    .seller-login-icon {
-        width: 48px;
-        height: 48px;
-        font-size: 23px;
-    }
-
-    .seller-login-panel .form-control {
-        font-size: 13px;
-    }
-
-    .seller-login-divider {
+    .header-actions {
         gap: 10px;
+    }
+
+}
+
+
+/* ==========================================================
+   26. ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cor-public-header *,
+    .cor-footer *,
+    .cor-back-to-top,
+    .cor-mobile-offcanvas * {
+        transition: none !important;
+        animation: none !important;
     }
 
 }
