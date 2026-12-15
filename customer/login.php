@@ -11,7 +11,18 @@ require_once __DIR__ . '/includes/common.php';
 
 customerNoCache();
 
-customerRequireGuest();
+require_once ROOT_PATH . '/includes/wishlist-common.php';
+
+// Preserve only allowlisted local destinations across failed login attempts.
+$rawReturn = customerIsPost() ? ($_POST['return'] ?? '') : ($_GET['return'] ?? '');
+$returnUrl = is_string($rawReturn) && $rawReturn !== ''
+    ? wishlistSafeReturnUrl($rawReturn)
+    : customerUrl('dashboard.php');
+$loginPageUrl = customerUrl('login.php') . '?' . http_build_query(['return' => $returnUrl]);
+if (customerIsLoggedIn()) {
+    header('Location: ' . $returnUrl, true, 303);
+    exit;
+}
 
 $pageTitle = 'Customer Login';
 
@@ -312,9 +323,8 @@ if (customerIsPost()) {
                        REDIRECT TO DASHBOARD
                     ============================== */
 
-                    customerRedirect(
-                        'dashboard.php'
-                    );
+                    header('Location: ' . $returnUrl, true, 303);
+                    exit;
                 }
             } catch (Throwable $e) {
 
@@ -544,6 +554,7 @@ require __DIR__ . '/includes/navbar.php';
                         ) ?>">
 
                 <?= customerCsrfField() ?>
+                <input type="hidden" name="return" value="<?= customerEscape($returnUrl) ?>">
 
 
                 <!-- Email or Mobile -->
@@ -858,7 +869,7 @@ require __DIR__ . '/includes/navbar.php';
 
                     window.location.replace(
                         <?= json_encode(
-                            customerUrl('login.php'),
+                            $loginPageUrl,
                             JSON_HEX_TAG |
                                 JSON_HEX_AMP |
                                 JSON_HEX_APOS |
