@@ -8,6 +8,7 @@ declare(strict_types=1);
 ================================================== */
 
 require_once __DIR__ . '/includes/auth.php';
+require_once ROOT_PATH . '/includes/wishlist-common.php';
 
 
 /* ==================================================
@@ -32,6 +33,15 @@ $bodyClass = 'customer-page customer-dashboard-page';
 $totalOrders = null;
 $totalRentals = null;
 $totalWishlist = null;
+$recentWishlist = [];
+$wishlistPreviewError = false;
+try {
+    $totalWishlist = wishlistGetCount($customerId);
+    $recentWishlist = wishlistGetAll($customerId, 1, 4)['products'];
+} catch (Throwable $e) {
+    $wishlistPreviewError = true;
+    error_log('Dashboard wishlist: ' . $e->getMessage());
+}
 
 // Address count will be fetched from the database.
 $totalAddresses = null;
@@ -127,7 +137,7 @@ $dashboardStats = [
         'value' => $totalWishlist,
         'icon' => 'bi-heart',
         'class' => 'wishlist',
-        'available' => false
+        'available' => $totalWishlist !== null
     ],
 
     [
@@ -146,6 +156,12 @@ $dashboardStats = [
 ================================================== */
 
 $quickActions = [
+    [
+        'title' => 'My Wishlist',
+        'description' => 'Explore your saved outfits',
+        'icon' => 'bi-heart',
+        'url' => wishlistUrl()
+    ],
 
     [
         'title' => 'My Profile',
@@ -365,7 +381,7 @@ require __DIR__ . '/includes/navbar.php';
                                 <small class="text-muted"
                                     style="font-size: 10px;">
 
-                                    <?= $stat['class'] === 'addresses'
+                                    <?= in_array($stat['class'], ['addresses', 'wishlist'], true)
                                         ? 'Unavailable'
                                         : 'Coming soon' ?>
 
@@ -465,6 +481,37 @@ require __DIR__ . '/includes/navbar.php';
 
         </div>
 
+
+        <section class="customer-card mb-4">
+            <div class="customer-card-header flex-wrap gap-2">
+                <div><h4><i class="bi bi-heart me-2"></i>Recently Saved</h4><p class="text-muted small mb-0 mt-2">Your latest wishlist additions.</p></div>
+                <a class="customer-btn-outline" href="<?= customerEscape(wishlistUrl()) ?>">View Wishlist <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <?php if ($wishlistPreviewError): ?>
+                <p class="text-muted">Unable to load saved products. Please try again later.</p>
+            <?php elseif (!$recentWishlist): ?>
+                <div class="customer-empty-state"><div class="customer-empty-icon"><i class="bi bi-heart"></i></div><h4>Your wishlist is empty</h4><p>Save outfits you love while browsing.</p><a class="customer-btn-outline" href="<?= customerEscape(productCatalogueUrl()) ?>">Explore Collection</a></div>
+            <?php else: ?>
+                <div class="customer-wishlist-preview">
+                <?php foreach ($recentWishlist as $savedProduct): ?>
+                    <?php $available = !empty($savedProduct['wishlist_is_available']); ?>
+                    <article class="customer-wishlist-preview-card">
+                        <a href="<?= customerEscape($available ? productDetailsUrl((int) $savedProduct['id']) : wishlistUrl()) ?>">
+                            <img loading="lazy" width="600" height="750" src="<?= customerEscape(productImageUrl($savedProduct['primary_image'] ?? null)) ?>" alt="<?= customerEscape($savedProduct['name']) ?>">
+                            <div class="customer-wishlist-preview-body">
+                                <h5><?= customerEscape($savedProduct['name']) ?></h5>
+                                <?php if ($available): ?>
+                                    <?php if (productCanBuy($savedProduct)): ?><p><?= customerEscape(productMoney($savedProduct['selling_price'])) ?> · Buy</p><?php endif; ?>
+                                    <?php if (productCanRent($savedProduct)): ?><p><?= customerEscape(productMoney($savedProduct['rent_per_day'])) ?> / day</p><?php endif; ?>
+                                <?php else: ?><p>Currently unavailable</p><?php endif; ?>
+                                <small>Saved <?= customerEscape(wishlistFormatAddedDate($savedProduct['wishlist_added_at'] ?? null)) ?></small>
+                            </div>
+                        </a>
+                    </article>
+                <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </section>
 
         <!-- ==========================================
              ORDERS AND RENTALS SECTION

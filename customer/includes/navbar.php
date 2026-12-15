@@ -43,6 +43,15 @@ if ($navbarLoggedIn) {
     );
 }
 
+$navbarWishlistCount = null;
+if ($navbarLoggedIn) {
+    require_once ROOT_PATH . '/includes/wishlist-common.php';
+    try {
+        $navbarWishlistCount = wishlistGetCount((int) $navbarCustomer['id']);
+    } catch (Throwable $e) {
+        error_log('Customer navbar wishlist: ' . $e->getMessage());
+    }
+}
 ?>
 
 <!-- ==================================================
@@ -146,6 +155,10 @@ if ($navbarLoggedIn) {
                     </div>
 
 
+                    <a href="<?= customerEscape(wishlistUrl()) ?>" class="customer-navbar-wishlist" aria-label="My Wishlist">
+                        <i class="bi bi-heart" aria-hidden="true"></i>
+                        <span class="customer-wishlist-count" data-wishlist-count><?= $navbarWishlistCount === null ? '—' : (int) $navbarWishlistCount ?></span>
+                    </a>
                     <!-- Customer Profile Dropdown -->
 
                     <div class="dropdown customer-profile-dropdown">
@@ -285,6 +298,7 @@ if ($navbarLoggedIn) {
                             </li>
 
 
+                            <li><a class="dropdown-item" href="<?= customerEscape(wishlistUrl()) ?>"><i class="bi bi-heart"></i><span>My Wishlist</span></a></li>
                             <!-- My Addresses -->
 
                             <li>

@@ -10,6 +10,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/product-common.php';
 
 require_once ROOT_PATH . '/customer/includes/common.php';
+require_once ROOT_PATH . '/includes/wishlist-common.php';
+header('Cache-Control: private, no-store, max-age=0');
 
 
 /* ==========================================================
@@ -1905,35 +1907,33 @@ require ROOT_PATH . '/includes/navbar.php';
 
                             <div class="product-details-secondary-actions">
 
-                                <?php if (
-                                    $isCustomerLoggedIn
-                                ): ?>
-
-                                    <button
-                                        type="button"
-                                        class="product-details-wishlist-btn"
-                                        disabled
-                                        title="Wishlist coming soon">
-
-                                        <i class="bi bi-heart"></i>
-
-                                        Add to Wishlist
-
-                                    </button>
-
-                                <?php else: ?>
-
-                                    <a
-                                        href="<?= BASE_URL ?>customer/login.php"
-                                        class="product-details-wishlist-btn">
-
-                                        <i class="bi bi-heart"></i>
-
-                                        Add to Wishlist
-
-                                    </a>
-
-                                <?php endif; ?>
+                                <?php
+$wishId = (int) ($productId);
+$wishSaved = false;
+$wishCustomer = wishlistCurrentCustomerId();
+$wishReady = true;
+if ($wishCustomer > 0) {
+    try { $wishSaved = wishlistIsSaved($wishCustomer, $wishId); }
+    catch (Throwable $e) { error_log('Wishlist state: ' . $e->getMessage()); $wishReady = false; }
+}
+$wishLabel = $wishSaved ? 'Remove from Wishlist' : 'Add to Wishlist';
+?>
+<?php if ($wishCustomer > 0): ?>
+<form method="POST" action="<?= wishlistEscape(wishlistActionUrl()) ?>" class="wishlist-action-form m-0">
+    <?= wishlistCsrfField() ?>
+    <input type="hidden" name="action" value="<?= $wishSaved ? 'remove' : 'add' ?>">
+    <input type="hidden" name="product_id" value="<?= $wishId ?>">
+    <input type="hidden" name="return_url" value="<?= wishlistEscape(wishlistCurrentReturnUrl()) ?>">
+    <button type="submit" class="product-details-wishlist-btn <?= $wishSaved ? 'is-saved active' : '' ?>" data-wishlist-toggle data-wishlist-saved="<?= $wishSaved ? 'true' : 'false' ?>" aria-pressed="<?= $wishSaved ? 'true' : 'false' ?>" aria-label="<?= wishlistEscape($wishLabel) ?>" title="<?= wishlistEscape($wishLabel) ?>" <?= !$wishReady ? 'disabled' : '' ?>>
+        <i class="bi <?= $wishSaved ? 'bi-heart-fill' : 'bi-heart' ?>" aria-hidden="true"></i>
+        <span data-wishlist-label><?= wishlistEscape($wishLabel) ?></span>
+    </button>
+</form>
+<?php else: ?>
+<a href="<?= wishlistEscape(wishlistLoginUrl()) ?>" class="product-details-wishlist-btn" aria-label="Log in to add to wishlist" title="Log in to add to wishlist">
+    <i class="bi bi-heart" aria-hidden="true"></i> <span>Add to Wishlist</span>
+</a>
+<?php endif; ?>
 
 
                                 <button
@@ -2442,6 +2442,34 @@ require ROOT_PATH . '/includes/navbar.php';
                                             </span>
 
                                         </div>
+<div class="product-card-actions"><?php
+$wishId = (int) ($relatedProduct['id']);
+$wishSaved = false;
+$wishCustomer = wishlistCurrentCustomerId();
+$wishReady = true;
+if ($wishCustomer > 0) {
+    try { $wishSaved = wishlistIsSaved($wishCustomer, $wishId); }
+    catch (Throwable $e) { error_log('Wishlist state: ' . $e->getMessage()); $wishReady = false; }
+}
+$wishLabel = $wishSaved ? 'Remove from Wishlist' : 'Add to Wishlist';
+?>
+<?php if ($wishCustomer > 0): ?>
+<form method="POST" action="<?= wishlistEscape(wishlistActionUrl()) ?>" class="wishlist-action-form m-0">
+    <?= wishlistCsrfField() ?>
+    <input type="hidden" name="action" value="<?= $wishSaved ? 'remove' : 'add' ?>">
+    <input type="hidden" name="product_id" value="<?= $wishId ?>">
+    <input type="hidden" name="return_url" value="<?= wishlistEscape(wishlistCurrentReturnUrl()) ?>">
+    <button type="submit" class="product-wishlist-btn <?= $wishSaved ? 'is-saved active' : '' ?>" data-wishlist-toggle data-wishlist-saved="<?= $wishSaved ? 'true' : 'false' ?>" aria-pressed="<?= $wishSaved ? 'true' : 'false' ?>" aria-label="<?= wishlistEscape($wishLabel) ?>" title="<?= wishlistEscape($wishLabel) ?>" <?= !$wishReady ? 'disabled' : '' ?>>
+        <i class="bi <?= $wishSaved ? 'bi-heart-fill' : 'bi-heart' ?>" aria-hidden="true"></i>
+        
+    </button>
+</form>
+<?php else: ?>
+<a href="<?= wishlistEscape(wishlistLoginUrl()) ?>" class="product-wishlist-btn" aria-label="Log in to add to wishlist" title="Log in to add to wishlist">
+    <i class="bi bi-heart" aria-hidden="true"></i>
+</a>
+<?php endif; ?></div>
+
 
                                     </div>
 

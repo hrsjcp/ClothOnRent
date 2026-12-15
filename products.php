@@ -8,6 +8,8 @@ declare(strict_types=1);
 ========================================================== */
 
 require_once __DIR__ . '/includes/product-common.php';
+require_once ROOT_PATH . '/includes/wishlist-common.php';
+header('Cache-Control: private, no-store, max-age=0');
 
 
 /* ==========================================================

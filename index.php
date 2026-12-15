@@ -14,6 +14,7 @@ require_once ROOT_PATH . '/config/database.php';
 require_once ROOT_PATH . '/includes/product-common.php';
 
 require_once ROOT_PATH . '/customer/includes/common.php';
+require_once ROOT_PATH . '/includes/wishlist-common.php';
 
 
 /* ==========================================================

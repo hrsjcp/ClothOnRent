@@ -6,6 +6,7 @@
 ========================================================== */
 
 require_once __DIR__ . '/product-common.php';
+require_once __DIR__ . '/wishlist-common.php';
 
 
 /* ==========================================================
@@ -136,7 +137,7 @@ $cardSellerVerified = (
    the wishlist module is implemented.
 ========================================================== */
 
-$cardWishlistEnabled = false;
+// Wishlist state is loaded from the current customer session.
 
 ?>
 
@@ -239,18 +240,33 @@ $cardWishlistEnabled = false;
 
         <div class="product-card-actions">
 
-            <button
-                type="button"
-                class="product-wishlist-btn"
-                data-product-id="<?= $cardProductId ?>"
-                aria-label="Add <?= productEscape($cardProductName) ?> to wishlist"
-                aria-pressed="false"
-                title="Wishlist coming soon"
-                <?= !$cardWishlistEnabled ? 'disabled' : '' ?>>
-
-                <i class="bi bi-heart"></i>
-
-            </button>
+            <?php
+$wishId = (int) ($cardProductId);
+$wishSaved = false;
+$wishCustomer = wishlistCurrentCustomerId();
+$wishReady = true;
+if ($wishCustomer > 0) {
+    try { $wishSaved = wishlistIsSaved($wishCustomer, $wishId); }
+    catch (Throwable $e) { error_log('Wishlist state: ' . $e->getMessage()); $wishReady = false; }
+}
+$wishLabel = $wishSaved ? 'Remove from Wishlist' : 'Add to Wishlist';
+?>
+<?php if ($wishCustomer > 0): ?>
+<form method="POST" action="<?= wishlistEscape(wishlistActionUrl()) ?>" class="wishlist-action-form m-0">
+    <?= wishlistCsrfField() ?>
+    <input type="hidden" name="action" value="<?= $wishSaved ? 'remove' : 'add' ?>">
+    <input type="hidden" name="product_id" value="<?= $wishId ?>">
+    <input type="hidden" name="return_url" value="<?= wishlistEscape(wishlistCurrentReturnUrl()) ?>">
+    <button type="submit" class="product-wishlist-btn <?= $wishSaved ? 'is-saved active' : '' ?>" data-wishlist-toggle data-wishlist-saved="<?= $wishSaved ? 'true' : 'false' ?>" aria-pressed="<?= $wishSaved ? 'true' : 'false' ?>" aria-label="<?= wishlistEscape($wishLabel) ?>" title="<?= wishlistEscape($wishLabel) ?>" <?= !$wishReady ? 'disabled' : '' ?>>
+        <i class="bi <?= $wishSaved ? 'bi-heart-fill' : 'bi-heart' ?>" aria-hidden="true"></i>
+        
+    </button>
+</form>
+<?php else: ?>
+<a href="<?= wishlistEscape(wishlistLoginUrl()) ?>" class="product-wishlist-btn" aria-label="Log in to add to wishlist" title="Log in to add to wishlist">
+    <i class="bi bi-heart" aria-hidden="true"></i>
+</a>
+<?php endif; ?>
 
         </div>
 

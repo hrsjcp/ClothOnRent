@@ -9,6 +9,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once ROOT_PATH . '/includes/session.php';
 require_once ROOT_PATH . '/includes/product-common.php';
 require_once ROOT_PATH . '/customer/includes/common.php';
+require_once ROOT_PATH . '/includes/wishlist-common.php';
 
 
 /* ==========================================================
@@ -34,9 +35,10 @@ $navbarCartCount = $isLoggedIn
     ? max(0, (int) ($_SESSION['cart_count'] ?? 0))
     : 0;
 
-$navbarWishlistCount = $isLoggedIn
-    ? max(0, (int) ($_SESSION['wishlist_count'] ?? 0))
-    : 0;
+$navbarWishlistCount = 0;
+try {
+    if ($isLoggedIn) { $navbarWishlistCount = wishlistGetCount((int) $publicCustomer['id']); }
+} catch (Throwable $e) { error_log('Wishlist counter: ' . $e->getMessage()); }
 
 
 /* ==========================================================
@@ -133,7 +135,7 @@ $navbarCategoryIcons = [
 
 $navbarCartEnabled = false;
 
-$navbarWishlistEnabled = false;
+$navbarWishlistEnabled = true;
 
 
 /* ==========================================================
@@ -147,6 +149,13 @@ $navbarHasLogo = is_file(
 );
 
 ?>
+<?php if (is_file(ROOT_PATH . '/assets/css/wishlist.css')): ?>
+<link rel="stylesheet" href="<?= productEscape(productUrl('assets/css/wishlist.css') . '?v=' . filemtime(ROOT_PATH . '/assets/css/wishlist.css')) ?>">
+<?php endif; ?>
+<?php if (is_file(ROOT_PATH . '/assets/js/wishlist.js')): ?>
+<script defer src="<?= productEscape(productUrl('assets/js/wishlist.js') . '?v=' . filemtime(ROOT_PATH . '/assets/js/wishlist.js')) ?>"></script>
+<?php endif; ?>
+
 
 
 <header class="cor-public-header">
@@ -547,8 +556,8 @@ $navbarHasLogo = is_file(
                         <a
                             href="<?= productEscape(
                                         $isLoggedIn
-                                            ? productUrl('wishlist.php')
-                                            : customerUrl('login.php')
+                                            ? wishlistUrl()
+                                            : wishlistLoginUrl(wishlistUrl())
                                     ) ?>"
                             class="header-action">
 
@@ -558,7 +567,7 @@ $navbarHasLogo = is_file(
 
                                 <span
                                     class="action-count"
-                                    id="navbarWishlistCount">
+                                    id="navbarWishlistCount" data-wishlist-count>
 
                                     <?= $navbarWishlistCount ?>
 
@@ -589,7 +598,7 @@ $navbarHasLogo = is_file(
 
                                 <span
                                     class="action-count"
-                                    id="navbarWishlistCount">0</span>
+                                    id="navbarWishlistCount" data-wishlist-count>0</span>
 
                             </span>
 

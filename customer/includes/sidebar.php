@@ -90,7 +90,7 @@ $customerMenuGroups = [
                 'label' => 'My Wishlist',
                 'icon' => 'bi-heart',
                 'url' => BASE_URL . 'wishlist.php',
-                'enabled' => false
+                'enabled' => true
             ],
 
             [
