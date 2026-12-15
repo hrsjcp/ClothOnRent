@@ -1,0 +1,1360 @@
+/* ==========================================================
+   CLOTHONRENT
+   File: assets/css/pages.css
+========================================================== */
+
+
+/* ==========================================================
+   1. COMMON PAGE LAYOUT
+========================================================== */
+
+.cor-info-page {
+    background: var(--cor-background);
+    color: var(--cor-text);
+    min-height: 60vh;
+}
+
+.cor-page-container {
+    width: 100%;
+    max-width: 1320px;
+    padding-left: 25px;
+    padding-right: 25px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cor-page-container-narrow {
+    max-width: 1000px;
+}
+
+.cor-page-section {
+    padding: 65px 0;
+}
+
+.cor-page-section-white {
+    background: var(--cor-white);
+}
+
+.cor-page-section-light {
+    background: var(--cor-primary-light);
+}
+
+
+/* ==========================================================
+   2. COMMON PAGE HERO
+========================================================== */
+
+.cor-page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 0 65px;
+    background: linear-gradient(120deg,
+            var(--cor-primary-dark),
+            var(--cor-primary));
+    color: var(--cor-white);
+}
+
+.cor-page-hero::before {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -100px;
+    top: -150px;
+    border: 1px solid rgba(196, 154, 108, 0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cor-page-hero::after {
+    content: '';
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: -140px;
+    top: -190px;
+    border: 1px solid rgba(196, 154, 108, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cor-page-hero .cor-page-container {
+    position: relative;
+    z-index: 1;
+}
+
+.cor-page-hero-content {
+    max-width: 800px;
+    margin: 30px auto 0;
+    text-align: center;
+}
+
+.cor-page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: var(--cor-gold-light);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cor-page-title {
+    margin-bottom: 15px;
+    font-family: var(--cor-heading-font);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--cor-white);
+}
+
+.cor-page-description {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #d2dfd6;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================================
+   3. BREADCRUMB
+========================================================== */
+
+.cor-page-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+}
+
+.cor-page-breadcrumb a {
+    color: #cbd8ce;
+}
+
+.cor-page-breadcrumb a:hover {
+    color: var(--cor-gold-light);
+}
+
+.cor-page-breadcrumb i {
+    font-size: 9px;
+    color: #b3c2b7;
+}
+
+.cor-page-breadcrumb span {
+    color: var(--cor-gold-light);
+}
+
+
+/* ==========================================================
+   4. SECTION HEADINGS
+========================================================== */
+
+.cor-section-heading {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.cor-section-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #987044;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cor-section-title {
+    margin-bottom: 14px;
+    font-family: var(--cor-heading-font);
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--cor-primary);
+}
+
+.cor-section-description {
+    margin-bottom: 0;
+    color: var(--cor-text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================================
+   5. COMMON INFORMATION CARD
+========================================================== */
+
+.cor-info-card {
+    height: 100%;
+    padding: 30px;
+    background: var(--cor-white);
+    border: 1px solid var(--cor-border);
+    border-radius: var(--cor-radius);
+    box-shadow: var(--cor-shadow);
+}
+
+.cor-info-card h2,
+.cor-info-card h3 {
+    color: var(--cor-primary);
+}
+
+.cor-info-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.cor-info-card p {
+    color: var(--cor-text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+.cor-info-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.cor-info-card-hover {
+    transition: var(--cor-transition);
+}
+
+.cor-info-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--cor-shadow-lg);
+    border-color: var(--cor-gold-light);
+}
+
+
+/* ==========================================================
+   6. ABOUT US PAGE
+========================================================== */
+
+.cor-about-story {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.cor-about-story h2 {
+    margin-bottom: 20px;
+    font-family: var(--cor-heading-font);
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 600;
+    color: var(--cor-primary);
+}
+
+.cor-about-story p {
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 2;
+    color: var(--cor-text-secondary);
+}
+
+.cor-about-image-wrapper {
+    position: relative;
+    height: 100%;
+    min-height: 320px;
+    overflow: hidden;
+    background: var(--cor-primary-light);
+    border-radius: 16px;
+}
+
+.cor-about-image-wrapper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cor-about-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 320px;
+    height: 100%;
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+}
+
+.cor-about-image-placeholder i {
+    font-size: 65px;
+}
+
+.cor-about-image-placeholder span {
+    font-family: var(--cor-heading-font);
+    font-size: 24px;
+}
+
+.cor-about-value-card {
+    text-align: center;
+}
+
+.cor-about-value-card .cor-info-icon {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==========================================================
+   7. HOW IT WORKS
+========================================================== */
+
+.cor-process-card {
+    position: relative;
+    height: 100%;
+    padding: 30px 22px;
+    text-align: center;
+    background: var(--cor-white);
+    border: 1px solid var(--cor-border);
+    border-radius: var(--cor-radius);
+}
+
+.cor-process-number {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    color: #b3c3b7;
+    font-family: var(--cor-heading-font);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.cor-process-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+    font-size: 28px;
+}
+
+.cor-process-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.cor-process-card p {
+    color: var(--cor-text-secondary);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   8. CONTACT PAGE
+========================================================== */
+
+.cor-contact-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    height: 100%;
+    padding: 25px;
+    border: 1px solid var(--cor-border);
+    background: var(--cor-white);
+    border-radius: var(--cor-radius);
+}
+
+.cor-contact-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.cor-contact-card h3 {
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cor-contact-card p {
+    margin-bottom: 5px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--cor-text-secondary);
+}
+
+.cor-contact-card a {
+    font-size: 12px;
+    color: var(--cor-primary);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.cor-contact-card a:hover {
+    text-decoration: underline;
+}
+
+.cor-contact-form-card {
+    padding: 35px;
+    border: 1px solid var(--cor-border);
+    background: var(--cor-white);
+    border-radius: var(--cor-radius);
+    box-shadow: var(--cor-shadow);
+}
+
+.cor-contact-form-card h2 {
+    margin-bottom: 10px;
+    font-family: var(--cor-heading-font);
+    font-size: 29px;
+    font-weight: 600;
+}
+
+.cor-contact-form-description {
+    margin-bottom: 25px;
+    color: var(--cor-text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================================
+   9. COMMON INFORMATION PAGE FORMS
+========================================================== */
+
+.cor-page-form .form-label {
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cor-primary);
+}
+
+.cor-page-form .form-control,
+.cor-page-form .form-select {
+    min-height: 45px;
+    padding: 11px 14px;
+    font-size: 12px;
+    color: var(--cor-text);
+    background-color: var(--cor-white);
+    border: 1px solid var(--cor-border);
+    border-radius: 7px;
+}
+
+.cor-page-form .form-control:focus,
+.cor-page-form .form-select:focus {
+    border-color: var(--cor-primary);
+    box-shadow: 0 0 0 3px rgba(36, 61, 48, 0.08);
+}
+
+.cor-page-form .form-control::placeholder {
+    color: var(--cor-muted);
+}
+
+.cor-page-form textarea.form-control {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.cor-page-form .form-text {
+    font-size: 11px;
+    color: var(--cor-muted);
+}
+
+.cor-page-form .invalid-feedback {
+    font-size: 11px;
+}
+
+.cor-required {
+    color: var(--cor-danger);
+}
+
+.cor-page-form .form-check-label {
+    font-size: 12px;
+    color: var(--cor-text-secondary);
+}
+
+.cor-page-form .form-check-input:checked {
+    background-color: var(--cor-primary);
+    border-color: var(--cor-primary);
+}
+
+.cor-page-form .form-check-input:focus {
+    border-color: var(--cor-primary);
+    box-shadow: 0 0 0 3px rgba(36, 61, 48, 0.08);
+}
+
+.cor-form-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 25px;
+    background: var(--cor-primary);
+    color: var(--cor-white);
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--cor-transition);
+}
+
+.cor-form-submit-btn:hover {
+    background: var(--cor-primary-dark);
+}
+
+.cor-form-submit-btn:disabled {
+    opacity: 0.65;
+}
+
+
+/* ==========================================================
+   10. FAQ PAGE
+========================================================== */
+
+.cor-faq-search {
+    position: relative;
+    max-width: 600px;
+    margin: 25px auto 0;
+}
+
+.cor-faq-search i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cor-muted);
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.cor-faq-search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px 12px 45px;
+    border: 1px solid var(--cor-border);
+    border-radius: 8px;
+    background: var(--cor-white);
+    color: var(--cor-text);
+    font-size: 13px;
+}
+
+.cor-faq-search input:focus {
+    border-color: var(--cor-gold);
+    outline: 2px solid var(--cor-gold-light);
+}
+
+.cor-faq-category {
+    margin-bottom: 35px;
+}
+
+.cor-faq-category-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-family: var(--cor-heading-font);
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--cor-primary);
+}
+
+.cor-faq-category-title i {
+    font-size: 22px;
+    color: #987044;
+}
+
+.cor-faq-accordion {
+    --bs-accordion-border-color: var(--cor-border);
+    --bs-accordion-active-bg: var(--cor-primary-light);
+    --bs-accordion-active-color: var(--cor-primary);
+    --bs-accordion-btn-focus-box-shadow: none;
+}
+
+.cor-faq-accordion .accordion-item {
+    margin-bottom: 12px;
+    border: 1px solid var(--cor-border);
+    border-radius: 8px !important;
+    overflow: hidden;
+    background: var(--cor-white);
+}
+
+.cor-faq-accordion .accordion-button {
+    padding: 20px;
+    color: var(--cor-primary);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.cor-faq-accordion .accordion-button:not(.collapsed) {
+    background: var(--cor-primary-light);
+    color: var(--cor-primary);
+    box-shadow: none;
+}
+
+.cor-faq-accordion .accordion-button::after {
+    width: 15px;
+    height: 15px;
+    background-size: 15px;
+}
+
+.cor-faq-accordion .accordion-body {
+    padding: 20px;
+    color: var(--cor-text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.cor-faq-accordion .accordion-body p:last-child {
+    margin-bottom: 0;
+}
+
+.cor-faq-accordion .accordion-body a {
+    color: var(--cor-primary);
+    text-decoration: underline;
+}
+
+.cor-faq-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--cor-muted);
+}
+
+
+/* ==========================================================
+   11. POLICY PAGE LAYOUT
+========================================================== */
+
+.cor-policy-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.cor-policy-sidebar {
+    position: sticky;
+    top: 25px;
+    padding: 22px;
+    background: var(--cor-white);
+    border: 1px solid var(--cor-border);
+    border-radius: var(--cor-radius);
+}
+
+.cor-policy-sidebar h3 {
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cor-policy-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cor-policy-nav a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: var(--cor-text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.cor-policy-nav a:hover,
+.cor-policy-nav a.active {
+    color: var(--cor-primary);
+    background: var(--cor-primary-light);
+}
+
+.cor-policy-document {
+    min-width: 0;
+    padding: 40px;
+    background: var(--cor-white);
+    border: 1px solid var(--cor-border);
+    border-radius: var(--cor-radius);
+    box-shadow: var(--cor-shadow);
+}
+
+.cor-policy-document-header {
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--cor-border);
+}
+
+.cor-policy-document-header h2 {
+    font-family: var(--cor-heading-font);
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.cor-policy-updated {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--cor-muted);
+}
+
+.cor-policy-section {
+    margin-bottom: 32px;
+    scroll-margin-top: 25px;
+}
+
+.cor-policy-section:last-child {
+    margin-bottom: 0;
+}
+
+.cor-policy-section h2 {
+    margin-bottom: 15px;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--cor-primary);
+}
+
+.cor-policy-section h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cor-primary);
+}
+
+.cor-policy-section p,
+.cor-policy-section li {
+    color: var(--cor-text-secondary);
+    font-size: 13px;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+}
+
+.cor-policy-section p {
+    margin-bottom: 14px;
+}
+
+.cor-policy-section ul,
+.cor-policy-section ol {
+    padding-left: 22px;
+    margin-bottom: 16px;
+}
+
+.cor-policy-section li {
+    margin-bottom: 8px;
+}
+
+.cor-policy-section a {
+    color: var(--cor-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cor-policy-section strong {
+    color: var(--cor-primary);
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   12. INFORMATION AND WARNING MESSAGES
+========================================================== */
+
+.cor-page-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding: 18px;
+    background: var(--cor-primary-light);
+    border-left: 3px solid var(--cor-primary);
+    border-radius: 6px;
+}
+
+.cor-page-notice>i {
+    flex-shrink: 0;
+    color: var(--cor-primary);
+    font-size: 20px;
+}
+
+.cor-page-notice p {
+    margin: 0;
+    color: var(--cor-text-secondary);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.cor-page-notice-warning {
+    background: var(--cor-gold-background);
+    border-left-color: var(--cor-gold);
+}
+
+.cor-page-notice-warning>i {
+    color: #987044;
+}
+
+
+/* ==========================================================
+   13. POLICY TABLES
+========================================================== */
+
+.cor-policy-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--cor-border);
+    border-radius: 8px;
+}
+
+.cor-policy-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.cor-policy-table th {
+    padding: 14px;
+    background: var(--cor-primary);
+    color: var(--cor-white);
+    font-weight: 500;
+    text-align: left;
+}
+
+.cor-policy-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--cor-border);
+    color: var(--cor-text-secondary);
+    vertical-align: top;
+}
+
+.cor-policy-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cor-policy-table tbody tr:nth-child(even) {
+    background: var(--cor-background);
+}
+
+
+/* ==========================================================
+   14. CALL TO ACTION SECTION
+========================================================== */
+
+.cor-page-cta {
+    padding: 45px 35px;
+    background: linear-gradient(120deg,
+            var(--cor-primary-dark),
+            var(--cor-primary));
+    border-radius: 16px;
+    color: var(--cor-white);
+    text-align: center;
+}
+
+.cor-page-cta h2 {
+    margin-bottom: 15px;
+    font-family: var(--cor-heading-font);
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 600;
+}
+
+.cor-page-cta p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #d2dfd6;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.cor-page-cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cor-page-cta .cor-btn-secondary {
+    border-color: var(--cor-gold-light);
+    color: var(--cor-gold-light);
+}
+
+.cor-page-cta .cor-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--cor-white);
+}
+
+
+/* ==========================================================
+   15. RESPONSIVE - TABLET
+========================================================== */
+
+@media (max-width: 991px) {
+
+    .cor-page-section {
+        padding: 45px 0;
+    }
+
+    .cor-page-hero {
+        padding: 35px 0 45px;
+    }
+
+    .cor-page-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .cor-policy-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .cor-policy-sidebar {
+        position: static;
+    }
+
+    .cor-policy-document {
+        padding: 30px;
+    }
+
+    .cor-about-image-wrapper {
+        min-height: 280px;
+    }
+
+}
+
+
+/* ==========================================================
+   16. RESPONSIVE - MOBILE
+========================================================== */
+
+@media (max-width: 575px) {
+
+    .cor-page-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .cor-page-section {
+        padding: 35px 0;
+    }
+
+    .cor-page-hero {
+        padding: 25px 0 35px;
+    }
+
+    .cor-page-hero-content {
+        margin-top: 22px;
+    }
+
+    .cor-page-title {
+        font-size: 30px;
+    }
+
+    .cor-page-description {
+        font-size: 12px;
+    }
+
+    .cor-section-heading {
+        margin-bottom: 25px;
+    }
+
+    .cor-section-title {
+        font-size: 27px;
+    }
+
+    .cor-section-description {
+        font-size: 12px;
+    }
+
+    .cor-info-card {
+        padding: 22px;
+    }
+
+    .cor-contact-form-card {
+        padding: 22px;
+    }
+
+    .cor-contact-form-card h2 {
+        font-size: 24px;
+    }
+
+    .cor-contact-card {
+        padding: 18px;
+    }
+
+    .cor-policy-document {
+        padding: 20px;
+    }
+
+    .cor-policy-document-header h2 {
+        font-size: 26px;
+    }
+
+    .cor-policy-section h2 {
+        font-size: 17px;
+    }
+
+    .cor-policy-section p,
+    .cor-policy-section li {
+        font-size: 12px;
+    }
+
+    .cor-faq-category-title {
+        font-size: 22px;
+    }
+
+    .cor-faq-accordion .accordion-button,
+    .cor-faq-accordion .accordion-body {
+        padding: 16px;
+        font-size: 12px;
+    }
+
+    .cor-page-cta {
+        padding: 30px 20px;
+    }
+
+    .cor-page-cta-actions {
+        flex-direction: column;
+    }
+
+    .cor-page-cta-actions a {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================================
+   17. ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cor-info-card-hover {
+        transition: none;
+    }
+
+    .cor-info-card-hover:hover {
+        transform: none;
+    }
+
+}
+
+/* ==========================================================
+   ADDITIONAL INFORMATION PAGE STYLING
+========================================================== */
+
+/* FAQ search visibility */
+
+.cor-info-page [hidden] {
+    display: none !important;
+}
+
+.cor-faq-category {
+    scroll-margin-top: 25px;
+}
+
+/* Policy sidebar scrolling */
+
+.cor-policy-sidebar {
+    max-height: calc(100vh - 50px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cor-gold) transparent;
+}
+
+.cor-policy-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.cor-policy-sidebar::-webkit-scrollbar-thumb {
+    background: var(--cor-gold);
+    border-radius: 10px;
+}
+
+/* Contact form messages */
+
+.cor-contact-form-card .alert {
+    font-size: 12px;
+    line-height: 1.8;
+    border-radius: 8px;
+}
+
+.cor-contact-form-card .alert li {
+    margin-bottom: 4px;
+}
+
+/* FAQ empty state */
+
+.cor-faq-empty {
+    background: var(--cor-white);
+    border: 1px solid var(--cor-border);
+    border-radius: var(--cor-radius);
+    padding: 50px 20px;
+}
+
+.cor-faq-empty>i {
+    color: var(--cor-primary);
+}
+
+/* Keyboard accessibility */
+
+.cor-faq-accordion .accordion-button:focus-visible,
+.cor-policy-nav a:focus-visible {
+    outline: 2px solid var(--cor-gold);
+    outline-offset: -2px;
+}
+
+/* Policy document links */
+
+.cor-policy-section .cor-btn-primary {
+    color: var(--cor-white);
+}
+
+/* Responsive policy navigation */
+
+@media (max-width: 991px) {
+
+    .cor-policy-sidebar {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .cor-policy-sidebar {
+        padding: 15px;
+    }
+
+    .cor-policy-nav a {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+    .cor-page-form .form-control,
+    .cor-page-form .form-select {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ==========================================================
+   RENTAL AND REFUND POLICY EXAMPLES
+========================================================== */
+
+.cor-policy-example {
+    margin-top: 25px;
+    margin-bottom: 20px;
+    padding: 25px;
+    background: #f5f7f5;
+    border: 1px solid #e1e8e2;
+    border-radius: 12px;
+}
+
+.cor-policy-example h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #243d30;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.cor-policy-example h3 i {
+    color: #c49a6c;
+    font-size: 20px;
+}
+
+
+/* ==========================================================
+   POLICY CALCULATION TABLE
+========================================================== */
+
+.cor-policy-table {
+    width: 100%;
+    margin-bottom: 15px;
+    font-size: 13px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1px solid #e1e8e2;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cor-policy-table td,
+.cor-policy-table th {
+    padding: 14px 18px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e1e8e2;
+    color: #243d30;
+}
+
+.cor-policy-table td:last-child,
+.cor-policy-table th:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.cor-policy-table tbody tr:last-child td,
+.cor-policy-table tbody tr:last-child th {
+    border-bottom: 0;
+}
+
+.cor-policy-table .cor-policy-total-row th {
+    background: #243d30;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cor-policy-table .cor-policy-total-row th:last-child {
+    color: #d8b58d;
+}
+
+.cor-policy-example small {
+    display: block;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================================
+   POLICY ANCHOR NAVIGATION
+========================================================== */
+
+.cor-policy-section {
+    scroll-margin-top: 30px;
+}
+
+.cor-policy-nav a {
+    overflow-wrap: anywhere;
+}
+
+.cor-policy-document {
+    min-width: 0;
+}
+
+
+/* ==========================================================
+   RESPONSIVE STYLING
+========================================================== */
+
+@media (max-width: 767px) {
+
+    .cor-policy-example {
+        padding: 18px;
+        margin-top: 20px;
+    }
+
+    .cor-policy-example h3 {
+        font-size: 15px;
+    }
+
+    .cor-policy-table {
+        font-size: 12px;
+    }
+
+    .cor-policy-table td,
+    .cor-policy-table th {
+        padding: 12px;
+    }
+
+}
+
+@media (max-width: 575px) {
+
+    .cor-policy-example {
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .cor-policy-example h3 {
+        font-size: 13px;
+        gap: 7px;
+        line-height: 1.6;
+    }
+
+    .cor-policy-example h3 i {
+        font-size: 17px;
+    }
+
+    .cor-policy-table {
+        font-size: 11px;
+    }
+
+    .cor-policy-table td,
+    .cor-policy-table th {
+        padding: 10px 8px;
+    }
+
+    .cor-policy-table .cor-policy-total-row th {
+        font-size: 12px;
+    }
+
+    .cor-policy-example small {
+        font-size: 10px;
+    }
+
+}
+
+
+/* ==========================================================
+   PRINT STYLING
+========================================================== */
+
+@media print {
+
+    .cor-policy-sidebar,
+    .cor-page-cta,
+    .cor-page-breadcrumb {
+        display: none !important;
+    }
+
+    .cor-policy-layout {
+        display: block !important;
+    }
+
+    .cor-policy-document {
+        width: 100%;
+        box-shadow: none;
+        border: none;
+    }
+
+    .cor-policy-section h2 {
+        break-after: avoid;
+    }
+
+    .cor-policy-example {
+        break-inside: avoid;
+    }
+
+}

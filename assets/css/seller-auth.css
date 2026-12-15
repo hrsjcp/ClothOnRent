@@ -1,0 +1,200 @@
+/* Seller authentication only. Existing seller portal CSS is unchanged. */
+:is(.seller-register-page, .seller-login-page) {
+    --auth-green: #243d30;
+    --auth-gold: #d8b58d;
+    --auth-border: #dce4de;
+    background: #f5f7f5;
+    color: #26332b;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+:is(.seller-register-page, .seller-login-page) > .container {
+    max-width: 1240px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+.seller-register-page .seller-register-card,
+.seller-login-page .seller-login-card {
+    background: #fff;
+    border: 1px solid #e5e9e6;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 45px rgba(36,61,48,.09);
+}
+.seller-login-page .seller-login-card { max-width: 1050px; margin: auto; }
+:is(.seller-register-page, .seller-login-page) .seller-info-panel {
+    height: 100%;
+    padding: clamp(26px, 3.2vw, 48px);
+    background: linear-gradient(145deg, #243d30, #14271c);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+:is(.seller-register-page, .seller-login-page) .seller-info-label {
+    align-self: flex-start;
+    color: #f0d3ae;
+    border: 1px solid #ffffff35;
+    background: #ffffff0c;
+    border-radius: 30px;
+    padding: 7px 13px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-info-panel h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1.18;
+    color: #fff;
+    margin: 0 0 18px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-info-description {
+    color: #d7e3da;
+    font-size: 13px;
+    line-height: 1.85;
+    margin-bottom: 30px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-benefits {
+    display: grid;
+    gap: 22px;
+    margin-bottom: 30px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-benefit-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    color: #e5c49d;
+    border-radius: 11px;
+    font-size: 20px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-benefit-item h5 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 2px 0 5px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-benefit-item p {
+    color: #c4d4c9;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+:is(.seller-register-page, .seller-login-page) .seller-info-bottom {
+    margin-top: auto;
+    border-top: 1px solid #ffffff25;
+    padding-top: 20px;
+    color: #e5c49d;
+    font-size: 12px;
+    line-height: 1.7;
+}
+:is(.seller-register-page, .seller-login-page) .seller-info-bottom i { margin-right: 7px; }
+:is(.seller-register-page, .seller-login-page) .seller-form-panel {
+    padding: clamp(24px, 3.2vw, 48px);
+    height: 100%;
+    background: #fff;
+}
+.seller-login-page .seller-login-panel { display: flex; flex-direction: column; justify-content: center; }
+:is(.seller-register-page, .seller-login-page) :is(.seller-form-heading, .seller-login-heading) { margin-bottom: 26px; }
+:is(.seller-register-page, .seller-login-page) :is(.seller-form-heading, .seller-login-heading, .seller-success-panel) h2 {
+    font-size: clamp(23px, 2.4vw, 32px);
+    color: var(--auth-green);
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+:is(.seller-register-page, .seller-login-page) :is(.seller-form-heading, .seller-login-heading, .seller-success-panel) p {
+    color: #68766d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+.seller-login-page .seller-login-icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    background: #edf3ee;
+    color: var(--auth-green);
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 7px;
+    color: #34453b;
+}
+:is(.seller-register-page, .seller-login-page) .seller-form-label span { color: #b34a43; }
+:is(.seller-register-page, .seller-login-page) :is(.form-control, .form-select, .input-group-text, .password-toggle) {
+    min-height: 46px;
+    border-color: var(--auth-border);
+    font-size: 13px;
+    border-radius: 7px;
+}
+:is(.seller-register-page, .seller-login-page) :is(.form-control, .form-select) { color: #26332b; background-color: #fff; }
+:is(.seller-register-page, .seller-login-page) .form-control::placeholder { color: #77827b; opacity: 1; }
+:is(.seller-register-page, .seller-login-page) :is(.input-group-text, .password-toggle) { background: #f5f7f5; color: #40594a; }
+:is(.seller-register-page, .seller-login-page) .password-toggle { min-width: 44px; }
+:is(.seller-register-page, .seller-login-page) .password-toggle:hover { background: #e7eee8; color: var(--auth-green); }
+:is(.seller-register-page, .seller-login-page) :is(.form-control, .form-select, .form-check-input, .password-toggle):focus {
+    border-color: #698773;
+    box-shadow: 0 0 0 3px rgba(36,61,48,.12);
+}
+:is(.seller-register-page, .seller-login-page) .seller-password-hint { display: block; margin-top: 6px; font-size: 11px; color: #68766d; }
+.seller-register-page .seller-terms { font-size: 12px; line-height: 1.8; margin: 6px 0; }
+.seller-register-page .form-check-input:checked { background-color: var(--auth-green); border-color: var(--auth-green); }
+:is(.seller-register-page, .seller-login-page) :is(.seller-terms a, .seller-login-link a, .seller-forgot-password, .seller-login-home a, .seller-back-home) {
+    color: var(--auth-green);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-register-btn {
+    background: var(--auth-green);
+    border: 1px solid var(--auth-green);
+    color: #fff;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 48px;
+}
+:is(.seller-register-page, .seller-login-page) .seller-register-btn:hover { background: #182b21; border-color: #182b21; color: #fff; }
+:is(.seller-register-page, .seller-login-page) .seller-register-btn:disabled { opacity: .6; background: var(--auth-green); color: #fff; }
+:is(.seller-register-page, .seller-login-page) :is(a, button):focus-visible { outline: 2px solid #9a7449; outline-offset: 3px; }
+.seller-register-page .seller-login-link { text-align: center; margin-top: 24px; font-size: 12px; color: #68766d; }
+.seller-login-page .seller-login-options { text-align: right; margin: 0 0 22px; font-size: 12px; }
+.seller-login-page .seller-login-divider { display: flex; align-items: center; gap: 12px; color: #68766d; font-size: 12px; margin: 25px 0 18px; }
+.seller-login-page .seller-login-divider::before,
+.seller-login-page .seller-login-divider::after { content: ''; flex: 1; height: 1px; background: var(--auth-border); }
+.seller-login-page .seller-create-account-btn { border: 1px solid var(--auth-green); color: var(--auth-green); background: #fff; border-radius: 8px; padding: 12px; font-size: 13px; font-weight: 600; }
+.seller-login-page .seller-create-account-btn:hover { background: #edf3ee; color: var(--auth-green); }
+.seller-login-page .seller-login-home { text-align: center; font-size: 12px; margin-top: 22px; }
+.seller-login-page .seller-secure-login { display: flex; justify-content: center; align-items: center; gap: 8px; padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--auth-border); color: #68766d; font-size: 11px; }
+.seller-login-page .seller-secure-login i { color: var(--auth-green); font-size: 16px; }
+.seller-register-page .seller-success-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 420px; gap: 16px; }
+.seller-register-page .seller-success-icon { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: #e7f2e9; color: var(--auth-green); font-size: 38px; }
+.seller-register-page .seller-back-home { font-size: 12px; }
+:is(.seller-register-page, .seller-login-page) .alert { font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.seller-register-page #businessNameContainer[hidden] { display: none !important; }
+@media (max-width: 991.98px) {
+    :is(.seller-register-page, .seller-login-page) .seller-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+@media (max-width: 575.98px) {
+    :is(.seller-register-page, .seller-login-page) > .container { padding: 24px 12px !important; }
+    :is(.seller-register-page, .seller-login-page) :is(.seller-info-panel, .seller-form-panel) { padding: 24px 20px; }
+    :is(.seller-register-page, .seller-login-page) .seller-benefits { grid-template-columns: 1fr; gap: 15px; }
+    :is(.seller-register-page, .seller-login-page) :is(.form-control, .form-select) { font-size: 16px; }
+    .seller-register-page .seller-success-panel { min-height: 300px; }
+}
